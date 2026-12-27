@@ -25,6 +25,17 @@ Type your hero's name on the title screen (it starts as Tyler), then choose **St
 
 On a phone or tablet, drag on the left side of the screen to move and on the right side to look around. Game controllers work too: plug one in or pair it, then press any button.
 
+## Good deeds
+
+Once the story starts, mint-green stars mark four good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
+
+- **Lost Pup**: find Mrs. Albright's runaway puppy, Biscuit, and lead him home.
+- **Return to Sender**: track down three packages the Porch Pirates dumped and return them to the right porches.
+- **Snowed In**: shovel out Mrs. Pemberton's front walk before the wind blows the snow back.
+- **Hot Cocoa Hero**: bring a freezing traffic officer a hot cocoa before it goes cold.
+
+Finish all four to make the Nice List and earn a $25 bonus. Shoveling driveways and watering neighbors' plants pay more now too.
+
 ## About
 
 The whole game is one HTML file. It uses [three.js](https://threejs.org/) r128, loaded from a CDN, so it needs an internet connection the first time it loads.
