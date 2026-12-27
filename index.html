@@ -483,7 +483,7 @@ const done=id=>state.done.has(id);
 
 /* ================= audio ================= */
 let AC=null,MB=null,RVS=null,NBUF=null,BBUF=null,CBUF=null,AMB=null,lastVoice=0;
-function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();initBus()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+let spkUnlocked=false;function audio(){if(SPEECH&&!spkUnlocked){spkUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();initBus()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
 function initBus(){const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=4;comp.connect(AC.destination);
  MB=AC.createGain();MB.gain.value=1;MB.connect(comp);
  const sr=AC.sampleRate,mk=(sec,f)=>{const n=sr*sec|0,b=AC.createBuffer(1,n,sr),a=b.getChannelData(0);f(a,n);return b};
@@ -542,8 +542,36 @@ function vox(f0,vs,syl,angry,pan,vol){if(!AC)return;let t=0;const vk=Object.keys
   const g=AC.createGain(),o=dest(pan,0);g.gain.setValueAtTime(.0001,st);g.gain.linearRampToValueAtTime((vol||.05)*(angry?1.6:1),st+.025);g.gain.setValueAtTime((vol||.05)*(angry?1.4:.9),st+d*.7);g.gain.exponentialRampToValueAtTime(.0001,st+d);
   for(const [fq,q,gn] of [[vw[0],6,1],[vw[1],8,.6],[2600,10,.25]]){const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=q;const gg=AC.createGain();gg.gain.value=gn*3;s.connect(bp);bp.connect(gg);gg.connect(g)}
   g.connect(o);s.start(st);s.stop(st+d+.05);t+=d+(Math.random()<.25?.08:.015)}}
-function voice(e,text){if(!AC||!e||e===P||e.x==null)return;const now=AC.currentTime;if(now-lastVoice<.35)return;
- const dx=e.x-P.x,dy=e.y-P.y,dd=Math.hypot(dx,dy);if(dd>11*TS)return;lastVoice=now;
+const SPEECH=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+let VMODE=(()=>{try{const v=localStorage.getItem('tobyVoice');if(['speak','babble','off'].includes(v))return v}catch(e){}return SPEECH?'speak':'babble'})();
+const VMODEL={speak:'Spoken',babble:'Babble',off:'Off'};
+let VOICES=null,spkT=0,spkPri=0;
+function loadVoices(){const E={f:[],m:[],any:[]};if(!SPEECH)return E;let all=[];try{all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}if(!all.length)return E;
+ const F=/female|samantha|victoria|karen|moira|tessa|fiona|zira|susan|hazel|serena|allison|ava\b|kate|libby|sonia|aria|jenny|emma|amy|joanna|salli|kimberly|ivy|nicky|martha|catherine|google us english|zoe|flo|grandma|shelley|sandy/i,Mm=/\bmale|daniel|alex\b|fred|david|mark|george|ryan|guy\b|tom\b|arthur|oliver|rishi|aaron|matthew|joey|justin|brian|russell|eddy|reed|rocko|grandpa|ralph|albert|google uk english male/i;
+ const loc=all.filter(v=>v.localService!==false),pool=loc.length>=2?loc:all;
+ const f=pool.filter(v=>F.test(v.name)&&!/\bmale/i.test(v.name.replace(/female/i,''))),m=pool.filter(v=>Mm.test(v.name)&&!/female/i.test(v.name));
+ const silly=/bells|bubbles|boing|cellos|bad news|good news|organ|trinoids|whisper|zarvox|wobble|jester|superstar|bahh/i;
+ const ok=a=>a.filter(v=>!silly.test(v.name));return VOICES={f:ok(f).length?ok(f):ok(pool),m:ok(m).length?ok(m):ok(pool),any:ok(pool)}}
+if(SPEECH){try{speechSynthesis.onvoiceschanged=()=>{VOICES=null;loadVoices()}}catch(e){}}
+const hashS=t=>{let h=7;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function voiceOf(e){if(e.vx0)return e.vx0;const lk=e.look||{},nm=String(e.n||e.name||''),kid=!!(lk.kid||(lk.s&&lk.s<.85)),
+ fem=!!(lk.bun||lk.long)||/\b(Mrs|Ms|Miss|Mom|Aunt|Grandma|Granny|Lady|Nurse)\b|Holly|Rosa|Lily|Lindgren|Delgado|Albright|teller|clerk|Curator/i.test(nm)&&!/\bMr\.|manager|guard|Captain/i.test(nm),
+ big=lk.s>1.1||lk.w>1.15,h=hashS(nm+(lk.coat||'')+(lk.hair||'')),
+ pitch=nm==='Dwayne'?.55:nm==='Rocco'?.7:kid?1.55+(h%5)*.04:fem?1.05+(h%5)*.05:big?.75+(h%4)*.04:.9+(h%5)*.05,rate=nm==='Dwayne'?.88:kid?1.12:1;
+ return e.vx0={fem,kid,h,pitch,rate}}
+function cleanSpeech(t){return String(t).replace(/\*[^*]*\*/g,' ').replace(/[♪★🏆✓›·]/g,' ').replace(/\.\.\./g,', ').replace(/\s+/g,' ').trim()}
+function speak(e,text,dd,tile){const raw=cleanSpeech(text);if(!raw||!/[a-z]/i.test(raw))return false;const V=VOICES||loadVoices();if(!V||!V.any||!V.any.length)return false;
+ const now=performance.now()/1000,pri=tile?2:1,busy=speechSynthesis.speaking&&now<spkT;if(busy&&pri<spkPri)return true;
+ const vo=voiceOf(e),pool=vo.fem?V.f:V.m,u=new SpeechSynthesisUtterance(raw);u.voice=pool[vo.h%pool.length]||V.any[0];u.lang=u.voice.lang;
+ const angry=!!(e.angry||e.rant||e.owner)||/!{1,}/.test(raw)&&raw===raw.toUpperCase();u.pitch=Math.max(.1,Math.min(2,vo.pitch+(angry?.08:0)));u.rate=Math.min(1.6,vo.rate*(angry?1.15:1)*(/♪/.test(text)?.85:1));
+ u.volume=Math.max(.15,Math.min(1,tile?1:1-dd/(12*TS)));try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){return false}
+ spkPri=pri;spkT=now+Math.min(6,.6+raw.length*.06/u.rate);return true}
+function hushVoices(){if(SPEECH)try{speechSynthesis.cancel()}catch(e){}}
+function cycleVoice(){const o=SPEECH?['speak','babble','off']:['babble','off'];VMODE=o[(o.indexOf(VMODE)+1)%o.length];try{localStorage.setItem('tobyVoice',VMODE)}catch(e){}hushVoices();openMenuAgain();toast('Voices: '+VMODEL[VMODE]+(VMODE==='speak'?'. People speak their lines out loud.':VMODE==='babble'?'. People chatter in cartoon babble.':'. People talk in speech bubbles only.'),2600)}
+function voice(e,text){if(!e||e===P||e.x==null||VMODE==='off')return;
+ const tile=(lvl.npcs||[]).includes(e)||(ms&&ms.np||[]).includes(e),ex=tile?tc(e.x):e.x,ey=tile?tc(e.y):e.y,dd=Math.hypot(ex-P.x,ey-P.y);if(dd>11*TS&&!tile)return;
+ if(VMODE==='speak'&&SPEECH&&(VOICES||loadVoices()).any.length){if(!paused)speak(e,text,dd,tile);return}
+ if(!AC)return;const now=AC.currentTime;if(now-lastVoice<.35)return;lastVoice=now;e={x:ex,y:ey,look:e.look,name:e.name,angry:e.angry,rant:e.rant};
  const lk=e.look||{},kid=lk.s&&lk.s<.85,f0=e.name==='Dwayne'?115:e.name==='Rocco'?140:kid?330:lk.bun?225:lk.s>1.1?110:150;
  const n=Math.max(2,Math.min(7,Math.round(String(text).length/6))),angry=!!(e.angry||e.rant||/!/.test(text));
  const vs=[];for(let i=0;i<n;i++)vs.push(Object.keys(VOW)[Math.random()*6|0]);vox(f0,vs,angry?.11:.1,angry,panOf(e.x,e.y),.055*Math.max(.25,1-dd/(11*TS)))}
@@ -574,7 +602,7 @@ function showCard(o){paused=true;cardEl.hidden=false;cT.innerHTML=NM(o.title);cB
  const p=cBtns.querySelector('.primary');if(p&&!TOUCH)setTimeout(()=>p.focus({preventScroll:true}),30);cardEl.onkey=o.onkey||null}
 function hideCard(){cardEl.hidden=true;if(cardEl.isMap){cardEl.isMap=false;cardEl.querySelector('.box').classList.remove('mapbox')}paused=false;for(const k in keys)keys[k]=false;pressE=pressT=false}
 let toastT=0;function toast(t,ms2){const e=$('toast');e.textContent=NM(t);e.hidden=false;toastT=(ms2||2600)/1000}
-function say(e,text,d){text=NM(text);e.say={text,t:d||2.4};if(lvl===town&&!lvl.interior)try{voice(e,text)}catch(_){}}
+function say(e,text,d){text=NM(text);e.say={text,t:d||2.4};try{voice(e,text)}catch(_){}}
 function segHits(b,ax,az,ay,bx,bz,by){const x0=b.x-.15,x1=b.x+b.w+.15,z0=b.y-.15,z1=b.y+b.h+.15;let t0=0,t1=1;const dx=bx-ax,dz=bz-az;for(const [p,q] of [[-dx,ax-x0],[dx,x1-ax],[-dz,az-z0],[dz,z1-az]]){if(p===0){if(q<0)return false}else{const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}}}return ay+(by-ay)*t0<(b.H||2)+1.3}
 function pop(x,y,text,c){pops.push({x,y,text:NM(text),c:c||'#fff',t:1.2})}
 
@@ -1202,13 +1230,13 @@ function deedMenu(){const n=deedsDone(),T=DEEDS.length,av=new Set(availDeeds()),
 function meterHTML(short){const S=achSnap(),f=S.niceF,v=niceVerdict(f,S);return`<div class="nn"><div class="nnl"><span>Naughty ${S.naughty}</span><b>${v}</b><span>Nice ${S.nice}</span></div><div class="nnbar"><i style="left:${(f*100).toFixed(1)}%"></i></div>${short?`<p class="nns">Achievements: ${state.ach.size}/${ACH.length}. Open <b>Naughty or Nice</b> below for your stats.</p>`:''}</div>`}
 function openStats(){const t=state.stats,S=achSnap();const st=[['Good deeds done',S.deeds+'/'+S.deedsT],['Driveways shoveled',S.shoveled],['Houses with plants watered',S.watered],['Neighbors visited',S.talked],['Golden ornaments',S.orn+'/'+S.ornT],['Snowballs thrown',t.thrown||0],['People knocked into the snow',t.hits||0],['Windows broken',t.windows||0],['Times caught by an angry neighbor',t.caught||0],['Fines won back',t.payback||0],['Coins picked up',t.coins||0],['Spent in shops','$'+(t.spent||0)]];
  showCard({title:'<small>Tyler Pine</small>Naughty or Nice?',body:`${meterHTML(false)}<p class="nns">Good deeds, shoveling, watering plants and visiting neighbors are nice. Broken windows, knocking people over and getting caught are naughty.</p><p class="nns"><b>How ${TOWN} treats Tyler right now:</b> ${{angel:'People wave and cheer, shops give 20% off, and angry neighbors only charge half for a broken window.',nice:'People smile and say hello, shops give 10% off, and fines for broken windows are smaller.',mid:'People are polite, and prices and fines are normal.',naughty:'People mutter and step out of the way, shops charge 10% extra, and fines are bigger.',coal:'People run away, shops charge 25% extra, and fines are 50% bigger.'}[rep()]}</p><h3>Stats</h3><div class="stats">${st.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div><ul class="list"><h3>Achievements: ${state.ach.size}/${ACH.length}</h3>${ACH.map(([id,tt,d])=>{const h=state.ach.has(id);return`<li class="${h?'':'off'}"><span class="st">${h?'🏆':'·'}</span><span><b>${tt}</b> ${d}</span></li>`}).join('')}</ul>`,buttons:[{label:'Back',primary:true,fn:openMenuAgain},{label:'Resume',fn:hideCard}],onkey:openMenuAgain})}
-function openMenu(){if(mode==='title'||!cardEl.hidden)return;
+function openMenu(){if(mode==='title'||!cardEl.hidden)return;hushVoices();
  const row=(id)=>{const m=M[id],d=done(id),av=!d&&(!m.req||m.req());return`<li class="${d||av?'':'off'}"><span class="st">${d?'✓':av?'›':'·'}</span><span><b>${m.title}</b>${av&&!d?' (available now)':''}</span></li>`};
  const awayN=houses.filter(b=>!(b.garrity||b.hi%3===0)).length;
  showCard({title:'Paused',body:`${meterHTML(true)}<ul class="list"><h3>Tyler's story</h3>${ORDER.map(row).join('')}<h3>Mom's journey</h3>${MOMS.map(row).join('')}</ul>${deedMenu()}
   <h3>Side jobs</h3><p style="margin:0">Visit every house in ${TOWN}. Water the plants for away neighbours, $4 each (${state.watered.size}/${awayN} done). Shovel snowy driveways for $5 (${piles.filter(p=>p.on).length} waiting). Golden ornaments: ${state.orn.size}/${ORN_T}, some hidden inside houses. The Frost Gang in ${S2?'Evergreen Park':'Snowbury Park'} is always up for a snowball fight, and warm cocoa at the ${S2?'Harbor Café':'Cocoa Café'} heals you.</p>
   <h3>Controls</h3><div class="keys"><kbd>WASD / arrows</kbd><span>Move (or drag on the left side of the screen)</span><kbd>E / Enter</kbd><span>Use: doors, shops, sled, talk, pick up (hold for some jobs)</span><kbd>Space</kbd><span>Throw a snowball. Tyler starts with none: hold Space outdoors to scoop up to 10. It aims at the nearest person in front of Tyler. Three hits knock someone into the snow and they drop their money.</span><kbd>Controller</kbd><span>Left stick or D-pad moves, right stick looks around, A uses (hold for some jobs), B or X throws, Y switches camera, LB / RB turn the camera, Start pauses. In menus, the stick or D-pad picks a button, A presses it and B goes back.</span><kbd>Mouse drag / Q R</kbd><span>Look around (on a phone, drag on the right side of the screen). The camera swings behind Tyler as {he} runs.</span><kbd>C</kbd><span>Switch between street camera and high camera (or the View button). Press it again for a first-person view anywhere (and a cab view in Mom's truck): W/S walk, A/D turn, drag to look.</span><kbd>Mouse wheel / + -</kbd><span>Zoom</span><kbd>M</kbd><span>Big map. The gold arrow under the little map, and the dotted gold trail on it, always point to where Tyler should go next. Tap the little map to open it too.</span><kbd>Esc / P</kbd><span>Pause</span></div>`,
-  buttons:[{label:'Resume',primary:true,fn:hideCard},{label:'Map',fn:()=>{hideCard();openMap()}},{label:'Naughty or Nice',fn:openStats},{label:'Graphics: '+GFXL[GFX],fn:cycleGfx},...(active?[{label:'Quit mission',fn:()=>{endMission();hideCard();toast('Mission cancelled. Find its star to try again.')}}]:[]),{label:'Choose stage',fn:()=>{if(active)endMission();if(P.who==='mom')backToTyler();save();if(lvl!==town)setLevel(town);titleScreen()}},{label:'Start over',fn:confirmReset}],onkey:hideCard})}
+  buttons:[{label:'Resume',primary:true,fn:hideCard},{label:'Map',fn:()=>{hideCard();openMap()}},{label:'Naughty or Nice',fn:openStats},{label:'Voices: '+VMODEL[VMODE],fn:cycleVoice},{label:'Graphics: '+GFXL[GFX],fn:cycleGfx},...(active?[{label:'Quit mission',fn:()=>{endMission();hideCard();toast('Mission cancelled. Find its star to try again.')}}]:[]),{label:'Choose stage',fn:()=>{if(active)endMission();if(P.who==='mom')backToTyler();save();if(lvl!==town)setLevel(town);titleScreen()}},{label:'Start over',fn:confirmReset}],onkey:hideCard})}
 function confirmReset(){showCard({title:'Start over?',body:'<p>This erases your progress and starts a brand-new game.</p>',buttons:[{label:'Yes, start over',primary:true,fn:()=>{try{localStorage.removeItem(SKEY)}catch(e){}newGame(state.story)}},{label:'Never mind',fn:openMenuAgain}],onkey:openMenuAgain})}
 function openMenuAgain(){hideCard();openMenu()}
 function cycleGfx(){GFX=GFXN[(GFXN.indexOf(GFX)+1)%3];GQS=GQ[GFX];try{localStorage.setItem('tobyGfx',GFX)}catch(e){}qScale=1;sun.castShadow=true;resize();

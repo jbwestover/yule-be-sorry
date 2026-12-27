@@ -46,6 +46,10 @@ The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, w
 
 Your reputation changes how the town treats you. Nice kids get waves and greetings, 10 to 20% off in every shop, and smaller fines. Naughty kids get muttering neighbors who step out of the way, frosty welcomes, 10 to 25% higher prices and bigger fines. Things on your mission list never cost more than usual.
 
+## Voices
+
+People speak their lines out loud using your device's built-in voices: kids sound younger, the Porch Pirates sound gruff, and angry neighbors talk fast. In the pause menu, **Voices** switches between Spoken, Babble (cartoon chatter) and Off.
+
 ## About
 
 The whole game is one HTML file. It uses [three.js](https://threejs.org/) r128, loaded from a CDN, so it needs an internet connection the first time it loads.
