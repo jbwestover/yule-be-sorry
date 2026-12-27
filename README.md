@@ -44,6 +44,8 @@ Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways
 
 The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 18 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
 
+Your reputation changes how the town treats you. Nice kids get waves and greetings, 10 to 20% off in every shop, and smaller fines. Naughty kids get muttering neighbors who step out of the way, frosty welcomes, 10 to 25% higher prices and bigger fines. Things on your mission list never cost more than usual.
+
 ## About
 
 The whole game is one HTML file. It uses [three.js](https://threejs.org/) r128, loaded from a CDN, so it needs an internet connection the first time it loads.
