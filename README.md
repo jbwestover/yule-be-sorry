@@ -8,7 +8,7 @@ Our young hero wakes up to find the family has left for the holidays without him
 
 Open `index.html` in any modern browser, or play the live version on GitHub Pages once it is turned on.
 
-Type your hero's name on the title screen (it starts as Tyler), then choose **Story mode** to play both stages in order, or pick **Stage 1: Snowbury** or **Stage 2: The Big City** from the title screen.
+Type your hero's name on the title screen (it starts as Tyler) and choose **Boy** or **Girl**, then choose **Story mode** to play both stages in order, or pick **Stage 1: Snowbury** or **Stage 2: The Big City** from the title screen.
 
 ## Controls
 
@@ -39,6 +39,10 @@ Once the story starts, mint-green stars mark eight good-deed side missions aroun
 - **Light Up the Block**: plug the Christmas lights back in on four houses after the storm.
 
 Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways and watering neighbors' plants pay more now too.
+
+## Naughty or Nice
+
+The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 18 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
 
 ## About
 
