@@ -1,4 +1,4 @@
-# Yule Be Sorry
+# <img src="icon.svg" width="48" alt=""> Yule Be Sorry
 
 **Yule Be Sorry** is a snowy 3D Christmas caper you play in a web browser.
 
