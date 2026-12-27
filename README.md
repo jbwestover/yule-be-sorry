@@ -27,14 +27,18 @@ On a phone or tablet, drag on the left side of the screen to move and on the rig
 
 ## Good deeds
 
-Once the story starts, mint-green stars mark four good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
+Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
 
 - **Lost Pup**: find Mrs. Albright's runaway puppy, Biscuit, and lead him home.
 - **Return to Sender**: track down three packages the Porch Pirates dumped and return them to the right porches.
 - **Snowed In**: shovel out Mrs. Pemberton's front walk before the wind blows the snow back.
 - **Hot Cocoa Hero**: bring a freezing traffic officer a hot cocoa before it goes cold.
+- **Sheet Music Scramble**: gather the carol sheets the wind blew away from the choir director.
+- **Pharmacy Run**: buy bandages for a neighbor who twisted his ankle on the ice, then wrap it.
+- **Kitten Up a Tree**: coax a little girl's kitten down from a tree and walk her home.
+- **Light Up the Block**: plug the Christmas lights back in on four houses after the storm.
 
-Finish all four to make the Nice List and earn a $25 bonus. Shoveling driveways and watering neighbors' plants pay more now too.
+Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways and watering neighbors' plants pay more now too.
 
 ## About
 
