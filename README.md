@@ -1,14 +1,14 @@
 # Yule Be Sorry
 
-**Kevin Holds the Fort** is a snowy 3D Christmas caper you play in a web browser.
+**Yule Be Sorry** is a snowy 3D Christmas caper you play in a web browser.
 
-Kevin Pine wakes up to find his family has left for the holidays without him. He explores the town of Snowbury, runs errands, makes friends and gets ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into his house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City.
+Our young hero wakes up to find the family has left for the holidays without him. He explores the town of Snowbury, runs errands, makes friends and gets ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City.
 
 ## Play
 
 Open `index.html` in any modern browser, or play the live version on GitHub Pages once it is turned on.
 
-Choose **Story mode** to play both stages in order, or pick **Stage 1: Snowbury** or **Stage 2: The Big City** from the title screen.
+Type your hero's name on the title screen (it starts as Tyler), then choose **Story mode** to play both stages in order, or pick **Stage 1: Snowbury** or **Stage 2: The Big City** from the title screen.
 
 ## Controls
 
