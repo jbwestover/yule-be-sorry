@@ -1973,6 +1973,7 @@ function bakeVC(par,list,mat0){if(list.length<2)return;let n=0;const parts=list.
  const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(P,3));mg.setAttribute('normal',new THREE.BufferAttribute(N,3));mg.setAttribute('color',new THREE.BufferAttribute(C,3));mg.computeBoundingSphere();
  const mm=new THREE.Mesh(mg,mat0||VC_MAT);mm.castShadow=list.some(m=>m.castShadow);mm.receiveShadow=true;for(const m of list)par.remove(m);par.add(mm);return mm}
 const PERSON_M=new THREE.MeshLambertMaterial({vertexColors:true,skinning:true}),SCARFG=new THREE.TorusGeometry(1,.42,6,14),SPH_MD=new THREE.SphereGeometry(1,12,9),BROWG=new THREE.TorusGeometry(1,.16,4,9,1.5).rotateZ(Math.PI/2-.95).translate(0,-.15,0),ICO=new THREE.IcosahedronGeometry(1,0),HEMI_LO=new THREE.SphereGeometry(1,10,5,0,Math.PI*2,0,Math.PI/2),LIDG=new THREE.SphereGeometry(1,20,8,0,Math.PI*2,0,Math.PI/2),LASHG=new THREE.TorusGeometry(1,.055,4,18,Math.PI*.9).rotateZ(Math.PI*.05).rotateX(Math.PI/2);
+const BACKHAIR=new THREE.SphereGeometry(1,24,14,Math.PI+.22,Math.PI-.44,0,2.42);
 const HAIRCAP=(()=>{const g=new THREE.SphereGeometry(1,22,10,0,Math.PI*2,0,1),p=g.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const t=Math.acos(Math.max(-1,Math.min(1,v.y))),hz=Math.hypot(v.x,v.z),dx=hz>1e-6?v.x/hz:0,dz=hz>1e-6?v.z/hz:1,nt=t*(1.62-.74*dz);p.setXYZ(i,Math.sin(nt)*dx,Math.cos(nt),Math.sin(nt)*dz)}g.computeVertexNormals();return g})();
 const HEADC={};
@@ -2042,7 +2043,7 @@ cb='spine';const wa=M(cylG(.86,1.08,1,14),coat,0,hip+T*.13,0,bw*1.12,T*.32,bw*.8
  const style=lk.style||(lk.long?'long':lk.bun?'bun':['short','side','curly','crop','short','side'][(hs*6)|0]);
  const fringe=(n,sweep,yo)=>{for(let k=0;k<n;k++){const az=(k/(n-1||1)-.5)*1.3+sweep*.25,pol=.84+(yo||0),[x,y,z]=onCap(pol,az,1.0);lock(x,y,z,hr*.2,hr*.065,hr*.26,pol+.25,az,sweep*.45+(hr2()-.5)*.25)}};
  const burns=()=>{for(const x of[-1,1])M(BOXG,hairM,x*hr*.76,hy+hr*.06,hr*.18,hr*.06,hr*.26,hr*.13)};
- if(lk.hat){const hm=mat(lk.hat),cuffM=mat(shade(lk.hat,1.25));M(HAIRCAP,hairM,0,cy0,0,...CR);M(HEMI,hm,0,hy+hr*.44,0,hr*1.0,hr*.76,hr*1.03);M(cylG(1,1,1,16),cuffM,0,hy+hr*.5,0,hr*1.02,hr*.26,hr*1.06);
+ if(lk.hat){const hm=mat(lk.hat),cuffM=mat(shade(lk.hat,1.25));M(HAIRCAP,hairM,0,cy0,0,...CR);M(BACKHAIR,hairM,0,cy0,-hr*.02,CR[0]*1.04,CR[1]*1.03,CR[2]*1.05);for(let k=0;k<11;k++){const az=Math.PI+(k/10-.5)*2.5,pol=2.3-Math.abs(k/10-.5)*.5,[x,y,z]=onCap(pol,az,1.0);lock(x,y,z,hr*.13,hr*.24,hr*.07,.35+(hr2()-.5)*.2,az,(hr2()-.5)*.6)}for(let k=0;k<8;k++){const az=Math.PI+(hr2()-.5)*2.2,pol=1.3+hr2()*.8,[x,y,z]=onCap(pol,az,1.02);lock(x,y,z,hr*.22,hr*.08,hr*.3,pol+(hr2()-.5)*.2,az+(hr2()-.5)*.4,(hr2()-.5)*.3)}M(HEMI,hm,0,hy+hr*.44,0,hr*1.0,hr*.76,hr*1.03);M(cylG(1,1,1,16),cuffM,0,hy+hr*.5,0,hr*1.02,hr*.26,hr*1.06);
   
   if(kid||hs<.45)fringe(3,hs<.2?1:0,.04);
   if(lk.pom)M(SPH_LO,mat(lk.pom),0,hy+hr*1.28,0,hr*.42,hr*.4,hr*.42);
@@ -2516,7 +2517,7 @@ let lastDt=.016,slowT=0,dtS=.016;function frame(now){if(now-last<12.5){requestAn
  try{render(dt)}catch(e){console.error(e)}hud(dt);try{audioTick(dt)}catch(e){}pressE=false;pressT=false;requestAnimationFrame(frame)}
 setLevel(town);if(S2){const h=document.querySelector('header .sub');if(h)h.textContent='Stage 2: Lost in the Big City. A Christmas caper in Grand Harbor City'}
 if(GO){try{history.replaceState(null,'','#stage='+STAGE)}catch(e){location.hash='stage='+STAGE}if(GO==='cont'&&hasSave()){mode='title';initTown();continueGame()}else newGame(GO==='story')}else titleScreen();requestAnimationFrame(frame);
-window.__g={get cars(){return cars},get burglars(){return burglars},get ms(){return ms},get fpOn(){return fpOn()},get camYaw(){return camYaw},set camYaw(v){camYaw=v;camSnap=true},get peds(){return peds},get coins(){return coins},R,state,P,M,startMission,complete,get ms(){return ms},get active(){return active},setP,get mode(){return mode},HW,get van(){return van},get lvl(){return lvl},town,enterBuilding,houses,get balls(){return balls},get fpYaw(){return fpYaw},set fpYaw(v){fpYaw=v},set fpPitch(v){fpPitch=v},get brokenW(){return brokenW}};
+window.__g={makePerson,LOOK,get cars(){return cars},get burglars(){return burglars},get ms(){return ms},get fpOn(){return fpOn()},get camYaw(){return camYaw},set camYaw(v){camYaw=v;camSnap=true},get peds(){return peds},get coins(){return coins},R,state,P,M,startMission,complete,get ms(){return ms},get active(){return active},setP,get mode(){return mode},HW,get van(){return van},get lvl(){return lvl},town,enterBuilding,houses,get balls(){return balls},get fpYaw(){return fpYaw},set fpYaw(v){fpYaw=v},set fpPitch(v){fpPitch=v},get brokenW(){return brokenW}};
 }}
 </script>
 </body></html>
