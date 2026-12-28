@@ -894,7 +894,7 @@ const LOOP=[P2(40.25,32.25),P2(66.75,32.25),P2(66.75,52.75),P2(40.25,52.75)];
 M.toothbrush={title:'The Toothbrush Stakeout',who:'toby',ch:'Chapter 3',marker:{x:27,y:27},req:()=>done('grocery'),
  intro:'Tyler needs a toothbrush from the Pharmacy. But a shady plumbing van has been circling downtown all day... Do NOT let the two guys inside spot you. Stay out of their headlight beam and hide behind buildings and trees.',
  start(){ms.phase='buy';ms.exp=0;van=mkVan(LOOP,88,true,0);toast('Uh oh. That van is patrolling downtown.')},
- wants(k){return ms.phase==='buy'&&k==='toothbrush'},onBuy(k){if(this.wants(k)){ms.phase='home';toast('Got it! Now sneak back home.');return true}},
+ wants(k){return ms.phase==='buy'&&k==='toothbrush'},onBuy(k){if(this.wants(k)){ms.phase='home';toast('Got it! Now sneak back home.');const r=lvl.interior&&lvl.ret?{...lvl.ret}:{x:P.x/TS-.5,y:P.y/TS-.5};setTimeout(()=>{if(active&&active.id==='toothbrush')checkpoint('Toothbrush in hand',function(){ms.phase='home';setP(r.x,r.y);P.fx=0;P.fy=1})},1700);return true}},
  update(dt){if(van&&vanSees(van,6.2)){ms.exp+=dt/1.1;if(Math.random()<.04)say(van,'Hey... is that a kid?')}else ms.exp=Math.max(0,ms.exp-dt*.5);
   if(ms.exp>=1)fail('The van spotted Tyler! "Hey, that kid lives in the big house on Maple Street..."');
   if(ms.phase==='home'&&lvl===town&&near(27,26,1.3))complete()},
@@ -908,7 +908,7 @@ M.party={title:'Party at the Pines\'',who:'toby',ch:'Chapter 4',marker:{x:27,y:2
  start(){ms.t=100;ms.carry=0;ms.pick=[{x:16,y:17,t:'mannequin'},{x:31,y:15,t:'santa'},{x:34,y:18,t:'snowman'}];ms.spots=[{x:18,y:24},{x:25,y:24},{x:29,y:24}];ms.music=false;ms.phase='prep'},
  placed(){return ms.spots.filter(s=>s.t).length},
  interact(){if(ms.phase!=='prep')return[];const out=ms.pick.filter(p=>!p.ok).map(p=>pick(p.x,p.y,p.t,()=>{p.ok=1;ms.carry++;sfx('coin');toast('Got the '+NAMES[p.t]+'! Put it by a front window.')}));
-  if(ms.carry>0)ms.spots.filter(s=>!s.t).forEach(s=>out.push({x:s.x,y:s.y,r:1.1,label:'Set up a party guest',fn(){s.t=ms.pick.find(p=>p.ok&&!p.used).t;ms.pick.find(p=>p.t===s.t).used=1;ms.carry--;sfx('jingle')}}));
+  if(ms.carry>0)ms.spots.filter(s=>!s.t).forEach(s=>out.push({x:s.x,y:s.y,r:1.1,label:'Set up a party guest',fn(){s.t=ms.pick.find(p=>p.ok&&!p.used).t;ms.pick.find(p=>p.t===s.t).used=1;ms.carry--;sfx('jingle');const n=M.party.placed(),snap=JSON.stringify({pick:ms.pick,spots:ms.spots,carry:ms.carry}),t=ms.t,px=P.x/TS-.5,py=P.y/TS-.5;checkpoint(n+(n===1?' party guest':' party guests')+' in place',function(){Object.assign(ms,JSON.parse(snap));ms.t=Math.max(t,45);setP(px,py)})}}));
   if(this.placed()===3)out.push({x:31,y:24,r:1.6,label:'Crank the Christmas music',fn(){ms.phase='wait';ms.music=true;sfx('win');van=mkVan([P2(-3,32.25),P2(84,32.25)],135,false,0);toast('Party time! Now hide... here comes the van.')}});return out},
  update(dt){if(ms.phase==='prep'){ms.t-=dt;if(ms.t<=0)fail('The van drove by and saw a dark, empty house!')}
   if(ms.phase==='wait'&&van){if(van.x>tc(20)&&!ms.said){ms.said=1;say(van,'Whoa, big party at the Pine house. We\'ll come back later...',4)}if(van.done)complete()}},
@@ -925,6 +925,7 @@ M.tail={title:'Tail the Van',who:'toby',ch:'Chapter 5',marker:{x:27,y:28},req:()
   if(d>13)ms.lost+=dt;else ms.lost=Math.max(0,ms.lost-dt);if(d<2.8)ms.sus+=dt*.7;else ms.sus=Math.max(0,ms.sus-dt*.3);
   if(ms.sus>.5&&!ms.w){ms.w=1;say(van,'Dwayne, is someone following us?')}
   if(ms.lost>4)fail('Tyler lost the van in the snow.');if(ms.sus>=1)fail('"Hey! That kid is following us!" The van speeds away.');
+  const gi=van.i+(ms.vOff||0);if(!van.done&&gi>=2&&gi<TAILP.length&&gi!==ms.cpI){ms.cpI=gi;const k=gi-1,n=k;checkpoint(['','First corner','Halfway to the hideout','Almost there'][n]||'On their tail',function(){const a=TAILP[k],b=TAILP[k-1],dx=Math.sign(a.x-b.x),dy=Math.sign(a.y-b.y);van=mkVan(TAILP.slice(k),108,false,2.5);setP(a.x/TS-.5-dx*6,a.y/TS-.5-dy*6);P.fx=dx;P.fy=dy;camYaw=Math.atan2(dy,dx);camSnap=true;ms.vOff=k;ms.cpI=k+1})}
   if(van.done){ms.phase='peek';toast('They parked at an old garage. Sneak up to the side window.')}},
  meter(){return ms.phase==='follow'?(ms.sus>ms.lost/4?{v:ms.sus,label:'Too close!'}:{v:ms.lost/4,label:'Losing them'}):null},
  interact(){return ms.phase==='peek'?[{x:70,y:38,r:1.2,label:'Peek through the window',fn:()=>complete()}]:[]},
@@ -968,7 +969,7 @@ M.siege={title:'Christmas Eve Showdown',who:'toby',ch:'Chapter 7',marker:{x:27,y
   const mk=(name,look,x,y)=>({name,look,x:tc(x),y:tc(y),stun:0,ph:0,say:null,anim:null,marks:{},last:-99,svx:0,svy:0});
   burglars=[mk('Rocco',LOOK.rocco,27,29),mk('Dwayne',LOOK.dwayne,11,22)];
   say(burglars[0],'Dwayne, you take the back. And try not to trip over anything this time!',3.2);setTimeout(()=>{if(burglars[1])say(burglars[1],'Got it, boss!',2.2)},1800);
-  toast('9:00 PM. Headlights in the driveway... HERE THEY COME!',3000);sfx('bonk')},
+  toast('9:00 PM. Headlights in the driveway... HERE THEY COME!',3000);sfx('bonk');checkpoint('Christmas Eve begins',function(){this.fight()})},
  spring(b,s){s.armed=false;ms.sprung++;let fx=TRAPS[s.item].fx;let st={slip:2.8,bonk:2.7,stuck:4.4,feather:2.4,hop:3.1,spin:3.2}[fx];if(b.name==='Dwayne')st*=1.2;
   let combo='';if(fx==='feather'&&b.marks.glue){fx='turkey';st=5.2;combo='TURKEY COMBO!'}else if(ms.el-b.last<4.5){combo='DOUBLE TROUBLE!'}
   if(combo){ms.combos++;pop(b.x,b.y-46,combo,'#ff9f1c');sfx('win')}
@@ -982,7 +983,7 @@ M.siege={title:'Christmas Eve Showdown',who:'toby',ch:'Chapter 7',marker:{x:27,y
   say(b,YELL[fx][Math.random()*YELL[fx].length|0],2.2);
   const o=burglars.find(q=>q!==b);if(o&&Math.random()<.8)setTimeout(()=>{if(active&&active.id==='siege'&&ms.phase==='fight'&&!(o.stun>0))say(o,BANTER[o.name][Math.random()*BANTER[o.name].length|0],2.2)},1300)},
  interact(){if(ms.phase==='plan'){const l=ms.spots.map(s=>({x:s.x,y:s.y,r:.95,label:s.item?`Change trap: ${TRAPS[s.item].n}`:`Set a trap: ${s.n}`,fn:()=>this.pick(s)}));const n=this.placed();if(n>=3)l.push({x:23,y:24,r:1.3,label:`Start Christmas Eve (${n} traps set)`,fn:()=>this.ready()});return l}
-  if(ms.phase==='fight'&&ms.police<0)return[{x:23,y:24,r:1.5,hold:1.4,label:'Call the police',fn(){ms.police=55;sfx('jingle');toast(`"${TOWN} Police? Two burglars are in my house!" Help is on the way!`)}}];return[]},
+  if(ms.phase==='fight'&&ms.police<0)return[{x:23,y:24,r:1.5,hold:1.4,label:'Call the police',fn(){ms.police=55;sfx('jingle');toast(`"${TOWN} Police? Two burglars are in my house!" Help is on the way!`);const armed=ms.spots.map(s=>s.armed),sp=ms.sprung,co=ms.combos;setTimeout(()=>{if(active&&active.id==='siege'&&ms.phase==='fight')checkpoint('Police called',function(){this.fight();ms.spots.forEach((s,i)=>s.armed=armed[i]);ms.sprung=sp;ms.combos=co;ms.police=55;ms.grace=3.5})},2200)}}];return[]},
  update(dt){if(ms.phase!=='fight'&&ms.phase!=='arrest')return;ms.el+=dt;
   for(const b of burglars){if(b.anim){b.anim.t+=dt;if(b.svx||b.svy){moveEnt(b,b.svx*dt,b.svy*dt,8);const k=Math.pow(b.anim.k==='spin'?.35:.06,dt);b.svx*=k;b.svy*=k;if(Math.abs(b.svx)+Math.abs(b.svy)<4)b.svx=b.svy=0}}}
   if(ms.phase==='arrest'){ms.at-=dt;if(ms.at<=0){this.reward=15+ms.sprung*2+ms.combos*5;complete()}return}
@@ -1070,6 +1071,8 @@ M.escape={title:'Checkout Time',who:'toby',ch:'Chapter 4',marker:{x:48,y:33},req
    const ax=tx-b.x,ay=ty-b.y,l=Math.hypot(ax,ay)||1;b.fx=ax/l;b.fy=ay/l;moveEnt(b,ax/l*b.sp*dt,ay/l*b.sp*dt,8);
    if(ms.grace<=0&&Math.hypot(b.x-P.x,b.y-P.y)<15)return fail(b.name==='Mr. Fennimore'?'Mr. Fennimore caught Tyler by the collar! Try a different route, and use snowballs to slow him down.':'A bellhop scooped Tyler up! Try again, and keep the snowballs flying.')}
   if(Math.random()<dt*.35){const b=burglars[Math.random()*burglars.length|0];if(!b.say&&!(b.stun>0))say(b,['Come back here!','Stop that kid!','Somebody grab {him}!','Not so fast, {young man}!'][Math.random()*4|0],1.8)}
+  ms.tt=(ms.tt||0)-dt;if(ms.tt<=0){ms.tt=.5;(ms.trail=ms.trail||[]).push([P.x/TS-.5,P.y/TS-.5]);if(ms.trail.length>12)ms.trail.shift()}
+  {const d=Math.hypot(P.x/TS-82,P.y/TS-57),st=d<16?2:d<30?1:0;if(st>(ms.cpN||0)&&ms.trail.length>=8){ms.cpN=st;const me=[P.x/TS-.5,P.y/TS-.5],L=ms.trail.length,backs=[0,1,2].map(i=>ms.trail[Math.max(0,L-6-i)].slice()),N=st;checkpoint(N===1?'Out of the hotel district':'The park is close!',function(){setP(me[0],me[1]);ms.cpN=N;ms.grace=3;burglars.forEach((b,i)=>{const q=backs[i%3];b.x=tc(q[0]);b.y=tc(q[1])})})}}
   if(near(82,57,2.3))complete()},
  objective(){return'Escape to Evergreen Park! (Space: snowballs slow them down)'},targets(){return[{x:82,y:57}]},cleanup(){burglars=[]},reward:10,
  outro:'Tyler dives behind a snowy hedge in Evergreen Park. The bellhops puff right past. Phew! No hotel, no grown-ups... but somebody nearby is humming to the pigeons.'};
@@ -1144,7 +1147,7 @@ M.d_shovel={title:'Snowed In',who:'toby',ch:'Good Deed',deed:1,marker:DG.shov,re
  start(){ms.np=[giver(DG.shov,'Mrs. Pemberton',{coat:'#8a6a9a',hat:'#e8e0f0',hair:'#ece8e0',skin:'#f3c9a8',s:.93,w:1.05})];ms.dr=DG.drifts.map(p=>({x:p.x,y:p.y}));ms.t=90;ms.np[0].x=DG.shov.x;ms.np[0].y=DG.shov.y},
  update(dt){if(lvl===town&&ms.dr.some(d=>!d.ok)){ms.t-=dt;if(ms.t<=0)fail('The wind piled the snow right back up. Mrs. Pemberton\'s walk is buried again!')}},
  meter(){return ms.dr.some(d=>!d.ok)?{v:Math.max(0,1-ms.t/90),label:'More snow coming'}:null},
- interact(){if(lvl!==town)return[];return ms.dr.filter(d=>!d.ok).map(d=>({x:d.x,y:d.y,r:1.1,hold:.7,label:'Shovel the drift',fn(){d.ok=1;sfx('coin');pop(P.x,P.y-20,'Cleared!','#ffffff');const n=ms.dr.filter(e=>e.ok).length;if(n===5){say(ms.np[0],'Oh, look at that! Clear as a summer sidewalk!',3);setTimeout(()=>{if(active&&active.id==='d_shovel')complete()},1800)}else toast(`Drifts cleared: ${n}/5`)}}))},
+ interact(){if(lvl!==town)return[];return ms.dr.filter(d=>!d.ok).map(d=>({x:d.x,y:d.y,r:1.1,hold:.7,label:'Shovel the drift',fn(){d.ok=1;sfx('coin');pop(P.x,P.y-20,'Cleared!','#ffffff');const n=ms.dr.filter(e=>e.ok).length;if(n<5){const ok=ms.dr.map(e=>!!e.ok),t=ms.t;checkpoint(n+' of 5 drifts cleared',function(){ms.dr.forEach((e,i)=>e.ok=ok[i]?1:0);ms.t=Math.max(t,45)})}if(n===5){say(ms.np[0],'Oh, look at that! Clear as a summer sidewalk!',3);setTimeout(()=>{if(active&&active.id==='d_shovel')complete()},1800)}else toast(`Drifts cleared: ${n}/5`)}}))},
  objective(){return`Shovel Mrs. Pemberton's walk (${ms.dr.filter(d=>d.ok).length}/5)`},
  targets(){return ms.dr.filter(d=>!d.ok)},
  cleanup(){ms.np=null},
@@ -1221,14 +1224,16 @@ function vanSees(v,range){if(lvl!==town)return false;const dx=P.x-v.x,dy=P.y-v.y
 
 function availMain(){for(const id of ORDER)if(!done(id)){const m=M[id];return(!m.req||m.req())?id:null}return null}
 function availMom(){for(const id of MOMS)if(!done(id)){return M[id].req()?id:null}return null}
-function startMission(id){if(lvl.interior)exitBuilding(true);active=M[id];active.id=id;ms={};mode='play';P.hp=3;P.inv=0;active.start();hideCard();sfx('jingle');{const t=active.targets&&!lvl.interior?active.targets()[0]:null;if(t&&lvl!==airport){camYaw=Math.atan2(t.y+.5-P.y/TS,t.x+.5-P.x/TS);camSnap=true}}}
+function startMission(id,cp){if(lvl.interior)exitBuilding(true);active=M[id];active.id=id;ms={};mode='play';P.hp=3;P.inv=0;active.start();if(cp){cpQuiet=true;try{cp.resume.call(active)}finally{cpQuiet=false}ms.cp=cp;stat('cpUsed');setTimeout(()=>toast('Back at your checkpoint: '+cp.label,2000),50)}hideCard();sfx('jingle');{const t=active.targets&&!lvl.interior?active.targets()[0]:null;if(t&&lvl!==airport){camYaw=Math.atan2(t.y+.5-P.y/TS,t.x+.5-P.x/TS);camSnap=true}}}
 function endMission(){const a=active;active=null;if(a&&a.cleanup)a.cleanup();ms={};if(lvl===town)for(const id of [availMain(),availMom()]){if(id&&M[id].marker&&near(M[id].marker.x,M[id].marker.y,2))declined=id}}
 function complete(){const a=active;if(!a)return;state.done.add(a.id);state.money+=a.reward||0;if(a.onWin)a.onWin();endMission();save();sfx('win');
  let out=typeof a.outro==='function'?a.outro():a.outro;const ended=a.id==='home';if(a.deed){const n=deedsDone();if(n===DEEDS.length){state.money+=DEED_BONUS;save();out+=`</p><p class="rew">NICE LIST! Tyler did every good deed in ${TOWN}. Bonus: +$${DEED_BONUS}</p><p>`}else out+=` <i>(Good deeds: ${n}/${DEEDS.length})</i>`}
  showCard({title:`<small>${a.ch} complete</small>${a.title}`,body:`<p>${out}</p>${a.reward?`<p class="rew">+$${a.reward}</p>`:''}${nextHint()}`,buttons:[{label:ended?'The End!':'Keep playing',primary:true,fn:()=>{hideCard();if(ended)theEnd()}}]})}
 function nextHint(){const m=availMain(),o=availMom();const h=[];if(m)h.push(`Next: <b>${M[m].title}</b> (gold star on the map).`);if(o)h.push(`Mom's story continues at the <b>payphone</b> downtown (pink star).`);if(!m&&!o&&!done('home'))h.push('Keep going: more missions unlock as the story moves on.');const dl=availDeeds().length;if(dl)h.push(`${dl} good deed${dl>1?'s':''} still waiting (mint stars on the map). They pay better than any snowball fight!`);return h.length?`<p>${h.join(' ')}</p>`:''}
-function fail(reason){const a=active;if(!a)return;endMission();sfx('fail');
- showCard({title:'<small>Mission failed</small>'+a.title,body:`<p>${reason}</p>`,buttons:[{label:'Try again',primary:true,fn:()=>startMission(a.id)},{label:'Back to town',fn:()=>{hideCard()}}]})}
+let cpQuiet=false;
+function checkpoint(label,resume){if(cpQuiet||!active||(ms.cp&&ms.cp.label===label))return;ms.cp={label,resume};sfx('coin');if(mode==='drive')pop(HW.x,-70,'CHECKPOINT','#7dffb0');else pop(P.x,P.y-34,'CHECKPOINT','#7dffb0');toast('Checkpoint: '+label,1600)}
+function fail(reason){const a=active;if(!a)return;const cp=ms.cp;endMission();sfx('fail');
+ showCard({title:'<small>Mission failed</small>'+a.title,body:`<p>${reason}</p>${cp?`<p class="rew">Checkpoint saved: ${cp.label}</p>`:''}`,buttons:[...(cp?[{label:'Retry from checkpoint',primary:true,fn:()=>startMission(a.id,cp)}]:[]),{label:cp?'Restart mission':'Try again',primary:!cp,fn:()=>startMission(a.id)},{label:'Back to town',fn:()=>{hideCard()}}]})}
 function theEnd(){showCard({title:`<small>Christmas in ${TOWN}</small>The End`,body:`<p>${S2?'Tyler outsmarted the Porch Pirates again, saved the Children\'s Hospital money, made a friend in Evergreen Park, and found Mom under the giant tree.':'Tyler held the fort, the Porch Pirates are behind bars, and Mom made it home for Christmas.'}</p><p>Keep exploring ${TOWN}: visit every house, find all ${ORN_T} golden ornaments (${state.orn.size} so far), water the neighbours' plants and shovel driveways for cash.</p>${S2?'':'<p><b>Stage 2: Lost in the Big City</b> is waiting! Tyler boards the wrong plane and ends up alone in Grand Harbor City.</p>'}`,buttons:[...(S2?[]:[{label:state.story?'Continue the story: Stage 2':'Play Stage 2',primary:true,fn:()=>goStage(2,state.story?'story':(stageSave(2)?'cont':'new'))}]),{label:'Keep exploring',primary:S2,fn:hideCard}]})}
 
 /* ================= buildings: enter & exit ================= */
@@ -1284,7 +1289,7 @@ function titleScreen(){mode='title';initTown();const cont=hasSave();setTimeout((
   buttons:[...(cont?[{label:'Continue '+(S2?'Stage 2':'Stage 1'),primary:true,fn:continueGame}]:[]),{label:'Story mode',primary:!cont,fn:()=>goStage(1,'story')},{label:'Stage 1: Snowbury',fn:()=>pickStage(1)},{label:'Stage 2: The Big City',fn:()=>pickStage(2)}]})}
 /* ================= highway ================= */
 const HW={x:0,speed:0,dist:0,goal:15000,fuel:100,obs:[],inv:0,spawn:1};
-function startDrive(){mode='drive';Object.assign(HW,{x:0,speed:120,dist:0,fuel:100,obs:[],inv:0,spawn:1,gas:4})}
+function startDrive(){mode='drive';Object.assign(HW,{x:0,speed:120,dist:0,fuel:100,obs:[],inv:0,spawn:1,gas:4,cpN:0})}
 function updDrive(dt){const v=inputVec();HW.x=Math.max(-104,Math.min(104,HW.x+v.x*240*dt));let tgt=230;if(v.y<-.3)tgt=330;else if(v.y>.3)tgt=90;
  HW.speed+=(tgt-HW.speed)*Math.min(1,dt*1.4);HW.dist+=HW.speed*dt;HW.fuel-=1.45*dt;HW.inv-=dt;HW.spawn-=dt*HW.speed/230;HW.gas-=dt;
  const top=-1300;
@@ -1299,6 +1304,7 @@ function updDrive(dt){const v=inputVec();HW.x=Math.max(-104,Math.min(104,HW.x+v.
    else if(HW.inv<=0){o.hit=1;HW.inv=1.4;HW.fuel-=12;HW.speed*=.35;sfx('bonk');toast('CRUNCH! Careful, Mom!',1400)}}}
  HW.obs=HW.obs.filter(o=>!o.gone&&o.y<500&&o.y>top-400);
  if(HW.fuel<=0){HW.fuel=0;fail('The truck ran out of gas. Grab more gas cans next time!')}
+ if(active&&active.id==='road'){const st=Math.floor(HW.dist/HW.goal*3);if(st>=1&&st<=2&&st>(HW.cpN||0)){HW.cpN=st;const d=HW.dist,f=HW.fuel;checkpoint(st===1?'100 miles down':'200 miles down',function(){HW.dist=d;HW.fuel=Math.max(f,60);HW.cpN=st})}}
  if(HW.dist>=HW.goal)complete();
  for(const p of pops)p.t-=dt;pops=pops.filter(p=>p.t>0)}
 
@@ -2770,7 +2776,7 @@ let lastDt=.016,slowT=0,dtS=.016;function frame(now){if(now-last<12.5){requestAn
  try{render(dt)}catch(e){console.error(e)}hud(dt);try{audioTick(dt)}catch(e){}pressE=false;pressT=false;requestAnimationFrame(frame)}
 setLevel(town);if(S2){const h=document.querySelector('header .sub');if(h)h.textContent='Stage 2: Lost in the Big City. A Christmas caper in Grand Harbor City'}
 if(GO){try{history.replaceState(null,'','#stage='+STAGE)}catch(e){location.hash='stage='+STAGE}if(GO==='cont'&&hasSave()){mode='title';initTown();continueGame()}else newGame(GO==='story')}else titleScreen();requestAnimationFrame(frame);
-window.__g={makePerson,LOOK,get cars(){return cars},get burglars(){return burglars},get ms(){return ms},get fpOn(){return fpOn()},get camYaw(){return camYaw},set camYaw(v){camYaw=v;camSnap=true},get peds(){return peds},get coins(){return coins},R,state,P,M,startMission,complete,get ms(){return ms},get active(){return active},setP,get mode(){return mode},HW,get van(){return van},get lvl(){return lvl},town,enterBuilding,houses,get balls(){return balls},get fpYaw(){return fpYaw},set fpYaw(v){fpYaw=v},set fpPitch(v){fpPitch=v},get brokenW(){return brokenW}};
+window.__g={makePerson,LOOK,get cars(){return cars},get burglars(){return burglars},get ms(){return ms},get fpOn(){return fpOn()},get camYaw(){return camYaw},set camYaw(v){camYaw=v;camSnap=true},get peds(){return peds},get coins(){return coins},R,state,P,M,startMission,complete,fail,get HWs(){return HW},get ms(){return ms},get active(){return active},setP,get mode(){return mode},HW,get van(){return van},get lvl(){return lvl},town,enterBuilding,houses,get balls(){return balls},get fpYaw(){return fpYaw},set fpYaw(v){fpYaw=v},set fpPitch(v){fpPitch=v},get brokenW(){return brokenW}};
 }}
 </script>
 </body></html>

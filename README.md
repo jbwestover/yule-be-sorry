@@ -25,6 +25,10 @@ Type your hero's name on the title screen (it starts as Tyler) and choose **Boy*
 
 On a phone or tablet, drag on the left side of the screen to move and on the right side to look around. Game controllers work too: plug one in or pair it, then press any button.
 
+## Checkpoints
+
+Longer missions save checkpoints as you go: after buying the toothbrush, after each party guest is set up, at each corner while tailing the van, when Christmas Eve begins and when the police are called, partway through the hotel escape and Mom's long drive, and after each drift in *Snowed In*. If a mission fails, choose **Retry from checkpoint** to pick up from the last one, or **Restart mission** to start over.
+
 ## Good deeds
 
 Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
