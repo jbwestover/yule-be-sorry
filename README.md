@@ -29,6 +29,24 @@ On a phone or tablet, drag on the left side of the screen to move and on the rig
 
 Longer missions save checkpoints as you go: after buying the toothbrush, after each party guest is set up, at each corner while tailing the van, when Christmas Eve begins and when the police are called, partway through the hotel escape and Mom's long drive, and after each drift in *Snowed In*. If a mission fails, choose **Retry from checkpoint** to pick up from the last one, or **Restart mission** to start over.
 
+## Fun & games
+
+Ice-blue stars mark three activities you can play again and again once the story starts:
+
+- **Snowball Showdown**: team up with Pip and Juno against the Frost Gang in the park. Three hits and you're out; win two rounds to win the match ($8, plus $10 for your first win).
+- **Snowflake Skate**: rent skates at the rink and grab 12 glowing snowflakes on the ice. Skates are fast on ice and wobbly on snow.
+- **Rink Ring Sled Race**: two laps around the pond on your sled, through every flag gate.
+
+Skating and sledding award gold, silver or bronze medals for your time, and the game remembers your best.
+
+## Day and night
+
+The clock in the top bar runs from morning to night and counts down the days to Christmas. Days pass as the story moves on and as nights go by. The sky turns orange at dusk, the street lights come on, and the shops close from 9 PM to 7 AM. In Snowbury, sleep in your bed to skip to morning. After dark, a group of carolers walks the sidewalks near home and sings when you come close.
+
+## Wardrobe
+
+Golden ornaments unlock new beanies, coats, scarves and sled colors. Choose **Wardrobe** in the pause menu to dress up. Unlocked looks stay unlocked, even in a new game or the other stage.
+
 ## Good deeds
 
 Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
@@ -46,7 +64,7 @@ Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways
 
 ## Naughty or Nice
 
-The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 18 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
+The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 21 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
 
 Your reputation changes how the town treats you. Nice kids get waves and greetings, 10 to 20% off in every shop, and smaller fines. Naughty kids get muttering neighbors who step out of the way, frosty welcomes, 10 to 25% higher prices and bigger fines. Things on your mission list never cost more than usual.
 
