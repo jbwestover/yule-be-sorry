@@ -2,13 +2,26 @@
 
 **Yule Be Sorry** is a snowy 3D Christmas caper you play in a web browser.
 
-Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater. In Snowbury you can also visit the Town Hall, the elementary school and the cinema.
+Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater. In Snowbury you can also visit the Town Hall, the elementary school and the cinema. Stage 3, *Snow Day Spies*, is set in the suburb of Maple Ridge, where our hero is home sick on a snow day and spots a gang of gadget-loving crooks, the Night Owls, casing the street.
 
 ## Play
 
 Open `index.html` in any modern browser, or play the live version on GitHub Pages once it is turned on.
 
-Type your hero's name on the title screen (it starts as Tyler) and choose **Boy** or **Girl**, then choose **Story mode** to play both stages in order, or pick **Stage 1: Snowbury** or **Stage 2: The Big City** from the title screen.
+Type your hero's name on the title screen (it starts as Tyler) and choose **Boy** or **Girl**, then choose **Story mode** to play all three stages in order, or pick **Stage 1: Snowbury**, **Stage 2: The Big City** or **Stage 3: Snow Day Spies** from the title screen.
+
+## Stage 3: Snow Day Spies
+
+Our hero is home with a fever while Mom and Dad work, and through Grandpa's binoculars spots three crooks: Vera Vex, Lenny Latch and Big Bruno.
+
+1. **Snow Day Sniffles**: find Mom's note, take your medicine and look out the window.
+2. **Eyes on the Street**: sneak around the neighborhood and photograph each crook. Stay out of their amber lines of sight (they turn red when you're spotted) and hide after each camera flash.
+3. **Nobody Believes Me**: show the photos to the police, then outrun Big Bruno home.
+4. **Sled-Bot Recon**: drive a remote-control truck on a mini sled to the gang's hideout, slip past the guards' flashlights and record their plan before the battery dies.
+5. **Gadget Workshop**: gather trap supplies.
+6. **Snow Day Showdown**: defend the house from all three crooks on Christmas Eve.
+
+Mom's side of the story is a drive home through a blizzard.
 
 ## Controls
 
@@ -45,7 +58,7 @@ The clock in the top bar runs from morning to night and counts down the days to 
 
 ## Wardrobe
 
-Golden ornaments unlock new beanies, coats, scarves and sled colors. Choose **Wardrobe** in the pause menu to dress up. Unlocked looks stay unlocked, even in a new game or the other stage.
+Golden ornaments unlock new beanies, coats, scarves and sled colors. Choose **Wardrobe** in the pause menu to dress up. Unlocked looks stay unlocked, even in a new game or any stage.
 
 ## Good deeds
 
