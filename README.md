@@ -2,7 +2,7 @@
 
 **Yule Be Sorry** is a snowy 3D Christmas caper you play in a web browser.
 
-Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater.
+Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater. In Snowbury you can also visit the Town Hall, the elementary school and the cinema.
 
 ## Play
 
