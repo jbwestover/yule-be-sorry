@@ -2,7 +2,7 @@
 
 **Yule Be Sorry** is a snowy 3D Christmas caper you play in a web browser.
 
-Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater. In Snowbury you can also visit the Town Hall, the elementary school and the cinema. Stage 3, *Snow Day Spies*, is set in the suburb of Maple Ridge, where our hero is home sick on a snow day and spots a gang of gadget-loving crooks, the Night Owls, casing the street.
+Our young hero wakes up to find the family has left for the holidays without them. They explore the town of Snowbury, run errands, make friends and get ready for Christmas Eve, when the Porch Pirates, Rocco and Dwayne, try to break into the house. Stage 2, *Lost in the Big City*, takes the adventure to Grand Harbor City, where every building is open: office-tower lobbies, a bank, City Hall, a museum with a dinosaur skeleton, and the Palace Theater. In Snowbury you can also visit the Town Hall, the elementary school and the cinema. Stage 3, *Snow Day Spies*, moves to Frostbell, a snowed-in mountain village with its own map, story and finale, where a gang called the Night Owls is after the village's famous silver bell.
 
 ## Play
 
@@ -12,16 +12,16 @@ Type your hero's name on the title screen (it starts as Tyler) and choose **Boy*
 
 ## Stage 3: Snow Day Spies
 
-Our hero is home with a fever while Mom and Dad work, and through Grandpa's binoculars spots three crooks: Vera Vex, Lenny Latch and Big Bruno.
+A blizzard has cut off Frostbell, a village high in the mountains, where our hero is staying with Grandpa Gus. There are no roads and no cars here: you get around on foot, by sled and by gondola, on real hills that speed a sled up and slow a climber down. With three local kids, Wren, Otto and Bea, you take on the Night Owls: Vera Vex, Lenny Latch and Big Bruno.
 
-1. **Snow Day Sniffles**: find Mom's note, take your medicine and look out the window.
-2. **Eyes on the Street**: sneak around the neighborhood and photograph each crook. Stay out of their amber lines of sight (they turn red when you're spotted) and hide after each camera flash.
-3. **Nobody Believes Me**: show the photos to the police, then outrun Big Bruno home.
-4. **Sled-Bot Recon**: drive a remote-control truck on a mini sled to the gang's hideout, slip past the guards' flashlights and record their plan before the battery dies.
-5. **Gadget Workshop**: gather trap supplies.
-6. **Snow Day Showdown**: defend the house from all three crooks on Christmas Eve.
-
-Mom's side of the story is a drive home through a blizzard.
+1. **Snow Day in Frostbell**: meet Grandpa, grab the sled and find the Spy Club treehouse.
+2. **Lantern Relay**: light four signal lanterns before the wind blows the first one out, then decode the reply.
+3. **Strange Tracks**: follow the owl boot prints before the wind fills them in. There is no map arrow, and some tracks are false trails.
+4. **Night at the Sawmill**: listen at the windows without being seen. Snowball the hanging saw blades to lead the guards away.
+5. **The Owls' Nest**: ride the gondola to the summit, take back the clock key and race the Owls down the sled run.
+6. **Snow Machines**: collect parts for Otto's catapults and traps, then pass Wren's target practice.
+7. **The Battle of Bell Square**: choose your machines and hold off three waves of Night Owls.
+8. **Ring It In**: ring the Frostbell on Christmas morning.
 
 ## Controls
 
