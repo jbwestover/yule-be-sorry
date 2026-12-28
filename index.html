@@ -1498,7 +1498,13 @@ function theEnd(){const END={1:'Tyler held the fort, the Porch Pirates are behin
 
 /* ================= buildings: enter & exit ================= */
 const PINE_B={name:S2?"Aunt Ruth's townhouse":"Tyler's house",kind:'house',hi:777,x:15,y:13,w:18,h:13,pine:1};let pineUp=null;
-function goUp(){const D=lvl;if(active&&active.noEnter){toast('No time for that now!');return}
+/* walking into the steps climbs them; stepping away or letting go re-arms it, so nobody bounces between floors */
+let stairT=0,stairLatch=false;
+function stairWalk(v,dt){const L=lvl;if(P.who!=='toby'||(L!==town&&!L.stair)){stairT=0;return false}
+ const sx=L===town?28:L.stair.x,sy=L===town?21:L.stair.y,x=P.x/TS,y=P.y/TS,at=x>sx-.1&&x<sx+2.1&&y>sy+2.9&&y<sy+3.6,push=v.y<-.5;
+ if(stairLatch){if(Math.hypot(v.x,v.y)<.1||Math.hypot(x-sx-1,y-sy-3.4)>1.6)stairLatch=false;return false}
+ if(!at||!push){stairT=0;return false}stairT+=dt;if(stairT<.22)return false;stairT=0;stairLatch=true;L.upper?goDown():goUp();return lvl!==L}
+function goUp(){const D=lvl;if(active&&active.noEnter){toast('No time to go upstairs right now!');return}P.sled=false;P.vx=P.vy=0;
  const mk=(b,DD)=>{let U2=null;for(let k=0;k<10&&!(U2&&U2.stair);k++){DD.seedK=k;U2=genHouse(b,DD)}return U2&&U2.stair?U2:null};
  let U;if(D===town){U=pineUp||(pineUp=mk(PINE_B,{w:18,h:13}));if(U)U.ret={x:28,y:24}}else{U=D.upL||(D.upL=mk(D.bldRef,D));if(U)U.ret=D.ret}
  if(!U){toast('The stairs are piled high with boxes.');return}
@@ -1573,7 +1579,7 @@ function updDrive(dt){const v=inputVec();HW.x=Math.max(-104,Math.min(104,HW.x+v.
 function getInteract(){const list=[];
  if(active&&active.interact&&!lvl.interior)for(const it of active.interact()){it.pri=1;list.push(it)}
  if(lvl===town&&P.who==='toby'){
-  if(!(active&&active.noEnter))list.push({x:28.5,y:24,r:1.25,label:'Go upstairs',fn:goUp});
+  list.push({x:28.5,y:24,r:1.25,label:'Go upstairs',fn:goUp});
   for(const b of town.bld){if(!b.door||b.kind==='shed')continue;const d=b.door;if(!near(d.x,d.y,1.45))continue;
    list.push({x:d.x,y:d.y,r:1.45,label:b.sign==='chapel'?'Go inside the chapel':b.kind==='shop'||b.kind==='civic'||b.kind==='tower'?'Go inside '+b.name:b.kind==='hideout'?(done('siege')?'Go inside the hideout':'Try the door'):b.garrity?"Go inside Mr. Garrity's house":'Go inside',fn:()=>enterBuilding(b)})}
   for(const p of piles)if(p.on&&near(p.x,p.y,1))list.push({x:p.x,y:p.y,r:1,hold:.9,label:'Shovel the driveway (+$5)',fn(){p.on=false;state.stats.shoveled=(state.stats.shoveled||0)+1;state.money+=5;sfx('coin');pop(P.x,P.y-20,'+$5','#ffe36b');save()}});
@@ -1606,6 +1612,7 @@ function update(dt){time+=dt;
  if(Math.abs(v.x)+Math.abs(v.y)>.1){const l=Math.hypot(v.x,v.y);P.fx=v.x/l;P.fy=v.y/l;{const ph0=P.ph;P.ph+=dt*(P.sled?0:11);if(!P.sled&&P.who!=='bot'&&Math.floor(ph0/Math.PI)!==Math.floor(P.ph/Math.PI)){const ft=tileOf(P.x,P.y);footstep(ft)}}}if(fp){P.fx=Math.cos(fpYaw);P.fy=Math.sin(fpYaw)}
  const hit=moveEnt(P,(P.vx+P.kx)*dt,(P.vy+P.ky)*dt,P.r,P.sled);if(hit&&P.sled&&Math.hypot(P.vx,P.vy)>200){P.vx*=-.3;P.vy*=-.3}
  P.kx*=Math.pow(.02,dt);P.ky*=Math.pow(.02,dt);P.inv-=dt;P.cool-=dt;if(P.say&&(P.say.t-=dt)<=0)P.say=null;
+ if(stairWalk(v,dt))return;
  if(lvl.interior&&tileOf(P.x,P.y)===T.DOOR){exitBuilding();return}
  const {best,list}=getInteract();curInt=best;
  for(const it of list)if(it.auto&&Math.hypot(P.x-tc(it.x),P.y-tc(it.y))<.75*TS){it.fn();break}
