@@ -6,7 +6,7 @@ Our young hero wakes up to find the family has left for the holidays without the
 
 ## Play
 
-Open `index.html` in any modern browser, or play the live version on GitHub Pages once it is turned on.
+Open `index.html` in any modern browser, or play the live version at <https://jbwestover.github.io/yule-be-sorry/>.
 
 Type your hero's name on the title screen (it starts as Tyler) and choose **Boy** or **Girl**, then choose **Story mode** to play all three stages in order, or pick **Stage 1: Snowbury**, **Stage 2: The Big City** or **Stage 3: Snow Day Spies** from the title screen.
 
@@ -37,6 +37,12 @@ A blizzard has cut off Frostbell, a village high in the mountains, where our her
 | Esc / P | Pause |
 
 On a phone or tablet, drag on the left side of the screen to move and on the right side to look around. Game controllers work too: plug one in or pair it, then press any button.
+
+## Saving
+
+The game saves by itself as you play. For extra saves, open the pause menu and choose **Save / Load**: there are three slots, and each remembers the stage, missions, money, ornaments, hero and where you were standing. **Load a game** on the title screen opens the same slots.
+
+Saves stay in the browser you play in. To move to another device, choose **Copy save code** and paste the code there under **Use a save code**. If you save during a mission, that mission starts again from its star.
 
 ## Checkpoints
 
@@ -77,9 +83,13 @@ Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways
 
 ## Naughty or Nice
 
-The pause menu shows a Naughty-or-Nice meter. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 21 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
+A Naughty-or-Nice meter sits under the little map and flashes when your score changes. The pause menu shows it too. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 21 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
 
 Your reputation changes how the town treats you. Nice kids get waves and greetings, 10 to 20% off in every shop, and smaller fines. Naughty kids get muttering neighbors who step out of the way, frosty welcomes, 10 to 25% higher prices and bigger fines. Things on your mission list never cost more than usual.
+
+## Christmas carols
+
+Shops and public buildings are decorated for the holidays, and each plays carols while you are inside. The game plays nine traditional tunes itself, music-box style in shops and organ style in the chapel. Turn them off with **Carols** in the pause menu.
 
 ## Voices
 
