@@ -44,6 +44,10 @@ header button:focus-visible,.btn:focus-visible,.item:focus-visible{outline:3px s
 #mini{position:absolute;right:10px;top:52px;width:160px;height:120px;border-radius:10px;border:2px solid rgba(243,194,79,.8);background:#0f3d2e;pointer-events:none}
 #mini{pointer-events:auto;cursor:pointer}
 #guide{position:absolute;right:10px;top:178px;width:160px;box-sizing:border-box;display:flex;align-items:center;gap:7px;padding:5px 8px;cursor:pointer;font-weight:900;font-size:13px;line-height:1.15}
+#nnh{right:10px;top:178px;width:160px;box-sizing:border-box;padding:4px 9px 7px;pointer-events:auto;cursor:pointer;font-weight:900;font-size:12px;line-height:1.2}#guide:not([hidden])+#nnh{top:226px}
+#nnh div{display:flex;justify-content:space-between;font-size:11px}#nnh b{display:block;text-align:center;color:var(--gold);font-size:13px;white-space:nowrap}
+#nnh u{display:block;position:relative;height:9px;margin-top:3px;border-radius:5px;background:linear-gradient(90deg,#3a3a3a,#8a3a2a 30%,#c9a24a 50%,#4aa36a 70%,#7de0b0)}#nnh u i{position:absolute;top:-3px;left:50%;width:5px;height:15px;margin-left:-2.5px;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px #000;transition:left .5s}
+#nnh.up{border-color:#7de0b0;box-shadow:0 0 12px #7de0b0}#nnh.dn{border-color:#ff6b5a;box-shadow:0 0 12px #ff6b5a}#nnh.up b{color:#7de0b0}#nnh.dn b{color:#ff9a8a}
 #guide svg{flex:0 0 26px;height:26px;transition:transform .12s linear}
 #guide .gt{overflow:hidden;min-width:0}#guide .gt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gold)}#guide .gt i{font-style:normal;opacity:.85;font-size:12px}
 #card .box.mapbox{width:min(980px,100%)}#card .box.mapbox h2{font-size:22px;margin-bottom:6px}#card .box.mapbox .in{padding-top:10px;padding-bottom:12px}
@@ -92,7 +96,9 @@ header button:focus-visible,.btn:focus-visible,.item:focus-visible{outline:3px s
 #bThrow{right:108px;bottom:56px;background:rgba(36,91,180,.9)}
 #loading{position:absolute;inset:0;display:grid;place-items:center;font:400 28px 'Luckiest Guy',sans-serif;color:var(--green);text-align:center;padding:20px}
 @media(max-width:600px){header h1{font-size:20px}header .sub{display:none}#stage{margin:0 6px 6px}#mini{width:120px;height:90px;top:54px}#guide{top:150px;width:120px;font-size:12px;padding:4px 6px}#guide .gt i{display:none}#obj{top:54px;max-width:calc(100% - 150px);padding:6px 10px}#obj b{font-size:15px}#obj span{font-size:14px}#stats{font-size:14px;gap:10px}header button{padding:8px 12px}}
-@media(prefers-reduced-motion:reduce){#meter i{transition:none}}
+@media(max-width:600px){#nnh{width:120px;top:150px;padding:3px 7px 6px}#guide:not([hidden])+#nnh{top:194px}#nnh div{display:none}#nnh b{font-size:11px}}
+@media(max-height:460px) and (min-width:601px){#nnh,#guide:not([hidden])+#nnh{top:52px;right:180px;width:130px}#nnh div{display:none}#obj{max-width:min(420px,calc(100% - 340px))}}
+@media(prefers-reduced-motion:reduce){#meter i,#nnh u i{transition:none}}
 </style></head><body>
 <div id="app">
  <header><h1>Yule Be Sorry</h1><span class="sub">A snowy 3D Christmas caper in the town of Snowbury</span><button id="viewBtn" class="alt" type="button">View</button><button id="mapBtn" class="alt" type="button">Map</button><button id="menuBtn" type="button">Menu</button></header>
@@ -101,7 +107,7 @@ header button:focus-visible,.btn:focus-visible,.item:focus-visible{outline:3px s
   <canvas id="c"></canvas><div id="vig"></div><canvas id="ov"></canvas><div id="xh" hidden></div>
   <div id="obj" class="panel" hidden><b id="objT"></b><span id="objD"></span><div id="meter" hidden><i></i><em></em></div></div>
   <div id="stats" class="panel"><span id="sClock" title="Time of day"></span><span id="sMoney">$0</span><span id="sHp" class="hp"></span><span id="sOrn"></span><span id="sBall" title="Snowballs"></span></div>
-  <canvas id="mini" width="320" height="240" title="Open the map (M)"></canvas><div id="guide" class="panel" hidden title="Open the map (M)"><svg viewBox="-13 -13 26 26"><circle r="12" fill="rgba(0,0,0,.35)"/><path d="M0,-10 L7,6 L0,2.5 L-7,6Z" fill="#f3c24f" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><div class="gt"><b id="gL"></b><i id="gD"></i></div></div>
+  <canvas id="mini" width="320" height="240" title="Open the map (M)"></canvas><div id="guide" class="panel" hidden title="Open the map (M)"><svg viewBox="-13 -13 26 26"><circle r="12" fill="rgba(0,0,0,.35)"/><path d="M0,-10 L7,6 L0,2.5 L-7,6Z" fill="#f3c24f" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><div class="gt"><b id="gL"></b><i id="gD"></i></div></div><div id="nnh" class="panel" hidden title="How naughty or nice you have been. Click for details"><b></b><u><i></i></u><div><span>Naughty</span><span>Nice</span></div></div>
   <div id="prompt" class="panel" hidden></div>
   <div id="toast" class="panel" hidden></div>
   <div id="touch" hidden><div id="lookZone"></div><div id="joyZone"></div><div id="joy"><i></i></div><button id="bThrow" class="tb" type="button">Throw</button><button id="bUse" class="tb" type="button">Use</button></div>
@@ -575,7 +581,9 @@ function repHi(n){if(n.repHi||n.garrity||n.church||n.choir)return'';n.repHi=1;co
 let greetCd=0;
 function pedGreet(p,dt){if(p.greetT>0){p.greetT-=dt;return}if(greetCd>0||P.who!=='toby'||lvl!==town||active&&active.noEnter)return;const d=Math.hypot(P.x-p.x,P.y-p.y)/TS;if(d>2.6)return;
  p.greetT=45;greetCd=4;say(p,rpick(REP_PED[repC]),2.4);if(repC==='coal'||repC==='naughty'){const a=Math.atan2(p.y-P.y,p.x-P.x);p.flee={vx:Math.cos(a),vy:Math.sin(a),t:repC==='coal'?1.6:.9}}else if(repC!=='mid'){const a=Math.atan2(P.y-p.y,P.x-p.x);p.fx=Math.cos(a);p.fy=Math.sin(a);p.wave=1.2}}
-function niceVerdict(f,S){if(!S.nice&&!S.naughty)return'Too early to tell';return f>=.85?"Santa's Favorite":f>=.65?'Nice List':f>=.45?'On the Fence':f>=.25?'Naughty List':'Lump of Coal'}
+// marker position: stays in the "On the Fence" zone until there are 6 points, like repOf()
+function nnPos(S){return S.nice+S.naughty<6?Math.max(.46,Math.min(.64,S.niceF)):Math.max(.02,Math.min(.98,S.niceF))}
+function niceVerdict(f,S){if(!S.nice&&!S.naughty)return'Too early to tell';if(S.nice+S.naughty<6)return'On the Fence';return f>=.85?"Santa's Favorite":f>=.65?'Nice List':f>=.45?'On the Fence':f>=.25?'Naughty List':'Lump of Coal'}
 const MAXB=10;let scoopTip=0;
 function save(){checkAch();try{localStorage.setItem(SKEY,JSON.stringify({money:state.money,done:[...state.done],orn:[...state.orn],inv:state.inv,night:state.night,trapItems:state.trapItems,ending:state.ending,decoys:state.decoys,wax:state.wax,watered:[...state.watered],talked:[...state.talked],returned:state.returned,story:!!state.story,ammo:state.ammo,stats:state.stats,ach:[...state.ach],best:state.best,clock:state.clock,dayM:state.dayM,carolDay:state.carolDay}))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(!s)return false;Object.assign(state,s,{done:new Set(s.done),orn:new Set(s.orn),watered:new Set(s.watered||[]),talked:new Set(s.talked||[]),stats:Object.assign({},s.stats||{}),ach:new Set(s.ach||[]),best:Object.assign({},s.best||{})});if(typeof s.clock!=='number')state.clock=s.night?19*60:540;checkAch(true);return true}catch(e){return false}}
@@ -756,7 +764,7 @@ function camRel(v){if(lvl.interior)return v;const fx=Math.cos(camYaw),fz=Math.si
  addEventListener('pointermove',e=>{if(!drag||!(e.buttons&1)||mode!=='play')return;if(fpOn()){fpYaw+=e.movementX*.006;fpPitch=Math.max(-.7,Math.min(.6,fpPitch-e.movementY*.004));return}if(lvl.interior)return;camYaw+=e.movementX*.006;camPitchOff=Math.max(-.22,Math.min(.6,camPitchOff+e.movementY*.004));lookT=1.6})}
 $('stage').addEventListener('click',e=>{if(TOUCH||!fpOn()||document.pointerLockElement||e.target.closest('button,#card,#menu'))return;try{const r=cv.requestPointerLock&&cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(_){}});
 addEventListener('mousemove',e=>{if(!document.pointerLockElement||!fpOn()||mode!=='play')return;fpYaw+=e.movementX*.0024;fpPitch=Math.max(-.7,Math.min(.6,fpPitch-e.movementY*.002))});
-$('menuBtn').onclick=()=>{audio();openMenu()};$('mapBtn').onclick=()=>{audio();openMap()};$('mini').onclick=()=>{audio();openMap()};$('guide').onclick=()=>{audio();openMap()};$('viewBtn').onclick=()=>{audio();toggleView()};
+$('menuBtn').onclick=()=>{audio();openMenu()};$('mapBtn').onclick=()=>{audio();openMap()};$('mini').onclick=()=>{audio();openMap()};$('guide').onclick=()=>{audio();openMap()};$('nnh').onclick=()=>{if(mode==='title'||!cardEl.hidden)return;audio();hushVoices();openStats()};$('viewBtn').onclick=()=>{audio();toggleView()};
 if(TOUCH){$('touch').hidden=false;const z=$('joyZone'),j=$('joy'),kn=j.firstChild;let id=null,ox=0,oy=0;
  z.addEventListener('pointerdown',e=>{audio();id=e.pointerId;z.setPointerCapture(id);const r=$('stage').getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;j.style.left=ox+'px';j.style.top=oy+'px';j.style.display='block';kn.style.transform='';joy={x:0,y:0}});
  z.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const r=$('stage').getBoundingClientRect();let dx=e.clientX-r.left-ox,dy=e.clientY-r.top-oy;const l=Math.hypot(dx,dy),m=48;if(l>m){dx*=m/l;dy*=m/l}kn.style.transform=`translate(${dx}px,${dy}px)`;joy={x:dx/m,y:dy/m}});
@@ -1669,7 +1677,7 @@ function openShop(id){const sh=SHOPS[id];P.vx=P.vy=0;
  showCard({title:sh.name,buttons:[{label:'Done shopping',primary:true,fn:hideCard}],onkey:hideCard});render2()}
 function deedMenu(){const n=deedsDone(),T=DEEDS.length,av=new Set(availDeeds()),open=done(ORDER[0]);
  return`<ul class="list"><h3>Good deeds: ${n}/${T}${n===T?' ★ Nice List!':''}</h3>${DEEDS.map(id=>{const m=M[id],d=done(id),a=!d&&av.has(id);return`<li class="${d||a?'':'off'}"><span class="st">${d?'✓':a?'›':'·'}</span><span><b>${m.title}</b> ($${m.reward})${a?' (mint star on the map)':''}</span></li>`}).join('')}<li class="${n===T?'':'off'}"><span class="st">${n===T?'✓':'★'}</span><span>${n===T?`On the Nice List! Bonus $${DEED_BONUS} earned.`:open?`Do all ${T} to make the Nice List: +$${DEED_BONUS} bonus.`:`Good deeds open up after Chapter 1. Do all ${T} for a $${DEED_BONUS} bonus.`}</span></li></ul>`}
-function meterHTML(short){const S=achSnap(),f=S.niceF,v=niceVerdict(f,S);return`<div class="nn"><div class="nnl"><span>Naughty ${S.naughty}</span><b>${v}</b><span>Nice ${S.nice}</span></div><div class="nnbar"><i style="left:${(f*100).toFixed(1)}%"></i></div>${short?`<p class="nns">Achievements: ${state.ach.size}/${ACH.length}. Open <b>Naughty or Nice</b> below for your stats.</p>`:''}</div>`}
+function meterHTML(short){const S=achSnap(),f=S.niceF,v=niceVerdict(f,S);return`<div class="nn"><div class="nnl"><span>Naughty ${S.naughty}</span><b>${v}</b><span>Nice ${S.nice}</span></div><div class="nnbar"><i style="left:${(nnPos(S)*100).toFixed(1)}%"></i></div>${short?`<p class="nns">Achievements: ${state.ach.size}/${ACH.length}. Open <b>Naughty or Nice</b> below for your stats.</p>`:''}</div>`}
 function openStats(){const t=state.stats,S=achSnap();const st=[['Good deeds done',S.deeds+'/'+S.deedsT],['Driveways shoveled',S.shoveled],['Houses with plants watered',S.watered],['Neighbors visited',S.talked],['Golden ornaments',S.orn+'/'+S.ornT],['Snowballs thrown',t.thrown||0],['People knocked into the snow',t.hits||0],['Windows broken',t.windows||0],['Times caught by an angry neighbor',t.caught||0],['Fines won back',t.payback||0],['Coins picked up',t.coins||0],['Spent in shops','$'+(t.spent||0)]];
  showCard({title:'<small>Tyler Pine</small>Naughty or Nice?',body:`${meterHTML(false)}<p class="nns">Good deeds, shoveling, watering plants and visiting neighbors are nice. Broken windows, knocking people over and getting caught are naughty.</p><p class="nns"><b>How ${TOWN} treats Tyler right now:</b> ${{angel:'People wave and cheer, shops give 20% off, and angry neighbors only charge half for a broken window.',nice:'People smile and say hello, shops give 10% off, and fines for broken windows are smaller.',mid:'People are polite, and prices and fines are normal.',naughty:'People mutter and step out of the way, shops charge 10% extra, and fines are bigger.',coal:'People run away, shops charge 25% extra, and fines are 50% bigger.'}[rep()]}</p><h3>Stats</h3><div class="stats">${st.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div><ul class="list"><h3>Achievements: ${state.ach.size}/${ACH.length}</h3>${ACH.map(([id,tt,d])=>{const h=state.ach.has(id);return`<li class="${h?'':'off'}"><span class="st">${h?'🏆':'·'}</span><span><b>${tt}</b> ${d}</span></li>`}).join('')}</ul>`,buttons:[{label:'Back',primary:true,fn:openMenuAgain},{label:'Resume',fn:hideCard}],onkey:openMenuAgain})}
 function openMenu(){if(mode==='title'||!cardEl.hidden)return;hushVoices();
@@ -3049,7 +3057,7 @@ function render(dt){SPARK_U.tm.value=time;SPARK_U.dpr.value=R.getPixelRatio();SP
  else if(fpOn()){const dd=dt||.016,spd=Math.hypot(P.vx,P.vy);if(!fpS.on||fpS.lv!==L){fpS.on=1;fpS.lv=L;fpS.yaw=fpYaw;fpS.pitch=fpPitch;fpS.p=new THREE.Vector3(tx,0,tz)}
   const kr=1-Math.exp(-dd*16);let dA=fpYaw-fpS.yaw;dA=Math.atan2(Math.sin(dA),Math.cos(dA));fpS.yaw+=dA*kr;fpS.pitch+=(fpPitch-fpS.pitch)*kr;
   fpS.bA+=((spd>25&&!P.sled?Math.min(1,spd/148):0)-fpS.bA)*Math.min(1,dd*6);const kp=1-Math.exp(-dd*28);if(Math.hypot(tx-fpS.p.x,tz-fpS.p.z)>1.5)fpS.p.set(tx,0,tz);else{fpS.p.x+=(tx-fpS.p.x)*kp;fpS.p.z+=(tz-fpS.p.z)*kp}
-  const yw=fpS.yaw,pt=fpS.pitch,eye=P.who==='mom'?1.32:.9,bob=(Math.abs(Math.sin(P.ph))-.6)*.04*fpS.bA,sw=Math.cos(P.ph)*.014*fpS.bA,cp=Math.cos(pt);
+  const yw=fpS.yaw,pt=fpS.pitch,eye=P.who==='mom'?1.2:.9,bob=(Math.abs(Math.sin(P.ph))-.6)*.04*fpS.bA,sw=Math.cos(P.ph)*.014*fpS.bA,cp=Math.cos(pt);
   pos=new THREE.Vector3(fpS.p.x-Math.cos(yw)*.05-Math.sin(yw)*sw,eye+bob,fpS.p.z-Math.sin(yw)*.05+Math.cos(yw)*sw);look=new THREE.Vector3(pos.x+Math.cos(yw)*cp,pos.y+Math.sin(pt),pos.z+Math.sin(yw)*cp)}
  else if(L===town&&active&&active.id==='siege'&&ms.phase==='plan'&&camView===1){const asp=VW/VH,fit=Math.max(1,Math.min(1.7,1.2/asp));look=new THREE.Vector3((tx+24)/2,0,(tz+20)/2);pos=new THREE.Vector3(look.x,23*fit*camZoom,look.z+10*fit*camZoom)}
  else if(inside){const asp=VW/VH,fit=Math.max(1,Math.min(1.8,1.15/asp)),d=9.8*fit*camZoom,p=.98;look=new THREE.Vector3(tx,0,tz-.6);pos=new THREE.Vector3(tx,Math.sin(p)*d,tz-.6+Math.cos(p)*d)}
@@ -3226,7 +3234,11 @@ let miniT=0;function drawMini(){if(GQS.mini&&mode!=='title'){miniT-=lastDt;if(mi
 let lastHud='';
 const _tc=new Map();function setT(id,t){if(_tc.get(id)!==t){_tc.set(id,t);$(id).textContent=NM(t)}}
 function setH(el,h){if(el.hidden!==h)el.hidden=h}
-let lastPr='';function hud(dt){guideUpd(dt);const o=$('obj');setH($('xh'),!(fpOn()&&P.who==='toby'&&!lvl.interior));
+const NNH={t:0,fl:0,a:null,b:null};
+function nnHud(dt){const el=$('nnh');if(mode==='title'||P.who==='mom'){setH(el,true);return}setH(el,false);if(NNH.fl>0){NNH.fl-=dt;if(NNH.fl<=0){el.classList.remove('up','dn');NNH.t=0}}
+ NNH.t-=dt;if(NNH.t>0)return;NNH.t=.3;const S=achSnap(),dn=NNH.a===null?0:S.nice-NNH.a,db=NNH.a===null?0:S.naughty-NNH.b;NNH.a=S.nice;NNH.b=S.naughty;const b=el.firstChild,l=(nnPos(S)*100).toFixed(1)+'%',i=el.children[1].firstChild;if(i.style.left!==l)i.style.left=l;
+ if(dn>0||db>0){const bad=db>0;el.classList.toggle('up',!bad);el.classList.toggle('dn',bad);b.textContent=bad?`+${db} naughty`:`+${dn} nice`;NNH.fl=1.8}else if(NNH.fl<=0){const v=niceVerdict(S.niceF,S);if(b.textContent!==v)b.textContent=v}}
+let lastPr='';function hud(dt){nnHud(dt);guideUpd(dt);const o=$('obj');setH($('xh'),!(fpOn()&&P.who==='toby'&&!lvl.interior));
  if(mode==='title'){setH(o,true);setH($('stats'),true);setH(mini,true);setH($('prompt'),true);return}setH($('stats'),false);setH(mini,false);
  if(active){setH(o,false);setT('objT',active.title);
   let od=active.objective();if(lvl.interior){const t=curTargets();od=lvl.reg&&t.length&&t[0].x===lvl.reg.x?'Buy what you need at the counter':lvl.upper?'Head back downstairs to continue':'Head back outside to continue'}
