@@ -109,9 +109,23 @@ Finish all eight to make the Nice List and earn a $40 bonus. Shoveling driveways
 
 ## Naughty or Nice
 
-A Naughty-or-Nice meter sits under the little map and flashes when your score changes. The pause menu shows it too. Good deeds, shoveling driveways, watering plants and visiting neighbors push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 21 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
+A Naughty-or-Nice meter sits under the little map and flashes when your score changes. The pause menu shows it too. Good deeds, shoveling driveways, watering plants, visiting neighbors and good conversations push it toward Nice. Broken windows, knocking people into the snow and getting caught push it toward Naughty. Choose **Naughty or Nice** in the menu to see your stats and 22 achievements, from *Good Egg* and *Snow Plow* to *Window Wrecker* and *Little Rascal*.
 
 Your reputation changes how the town treats you. Nice kids get waves and greetings, 10 to 20% off in every shop, and smaller fines. Naughty kids get muttering neighbors who step out of the way, frosty welcomes, 10 to 25% higher prices and bigger fines. Things on your mission list never cost more than usual.
+
+## Conversations
+
+Say hello to someone, then press Use again to sit down for a proper chat. Every named character, from Mrs. Okafor and Mr. Garrity to the shopkeepers, the museum curator and the mayor, has several topics to ask about, with stories to tell and replies for you to choose. Kind answers earn a heart or a nudge toward Nice, some topics only open up as the story moves on, and the people remember what you have already talked about. In a shop, stand beside the counter to chat or in front of it to shop. In Frostbell, Wren, Otto and Bea are at the treehouse between missions.
+
+## Graphics
+
+Choose **Graphics** in the pause menu:
+
+- **Pretty** (the starting choice on computers): realistic materials and textures, glowing lights, soft corner shading and the sharpest picture.
+- **Balanced** (the starting choice on iPads): the same materials with less shading work.
+- **Fast** (the starting choice on phones): simpler materials for the smoothest play.
+
+If the game runs slowly it lowers the picture sharpness by itself, then the extra shading, then the shadows.
 
 ## Christmas carols
 
@@ -123,4 +137,4 @@ People speak their lines out loud using your device's built-in voices: kids soun
 
 ## About
 
-The whole game is one HTML file. It uses [three.js](https://threejs.org/) r128, loaded from a CDN, so it needs an internet connection the first time it loads.
+The whole game is one HTML file, with its photo textures built in. The textures come from [Poly Haven](https://polyhaven.com/) (CC0). It uses [three.js](https://threejs.org/) r128, loaded from a CDN, so it needs an internet connection the first time it loads.
