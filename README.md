@@ -16,12 +16,19 @@ A blizzard has cut off Frostbell, a village high in the mountains, where our her
 
 1. **Snow Day in Frostbell**: meet Grandpa, grab the sled and find the Spy Club treehouse.
 2. **Lantern Relay**: light four signal lanterns before the wind blows the first one out, then decode the reply.
-3. **Strange Tracks**: follow the owl boot prints before the wind fills them in. There is no map arrow, and some tracks are false trails.
-4. **Night at the Sawmill**: listen at the windows without being seen. Snowball the hanging saw blades to lead the guards away.
-5. **The Owls' Nest**: ride the gondola to the summit, take back the clock key and race the Owls down the sled run.
-6. **Snow Machines**: collect parts for Otto's catapults and traps, then pass Wren's target practice.
-7. **The Battle of Bell Square**: choose your machines and hold off three waves of Night Owls.
-8. **Ring It In**: ring the Frostbell on Christmas morning.
+3. **Reindeer Roundup**: five reindeer have wandered off Ida Moss's farm. Get behind them and shoo them home before dark.
+4. **Strange Tracks**: follow the owl boot prints before the wind fills them in. There is no map arrow, and some tracks are false trails.
+5. **Night at the Sawmill**: listen at the windows without being seen. Snowball the hanging saw blades to lead the guards away.
+6. **Whiteout**: find three lost skiers in a blizzard by the sound of their whistles, and lead them to the warming hut.
+7. **The Owls' Nest**: ride the gondola to the summit, take back the clock key and race the Owls down the sled run.
+8. **Snow Machines**: collect parts for Otto's catapults and traps, then pass Wren's target practice.
+9. **The Decoy Bell**: drag a silver-painted soup kettle past the Owls' patrols without letting it clang.
+10. **The Battle of Bell Square**: choose your machines and hold off three waves of Night Owls.
+11. **Ring It In**: ring the Frostbell on Christmas morning.
+
+## Three stages, the same size
+
+Every stage has 11 story missions, 50 golden ornaments (up to 26 hidden in houses, the rest outdoors) and a map of the same size. Snowbury and Grand Harbor City wrap around: keep walking in one direction and you come back to where you started, with no edge. Frostbell is ringed by mountains and forest.
 
 ## Controls
 
@@ -30,13 +37,19 @@ A blizzard has cut off Frostbell, a village high in the mountains, where our her
 | WASD / arrows | Move |
 | Mouse drag / Q R | Look around |
 | Mouse wheel / + - | Zoom |
-| Space | Throw a snowball. You start with none: hold Space outdoors to scoop up to 10 |
+| Space | Throw a snowball. You start with none: stand near snow and hold Space to scoop up to 10 (not indoors!) |
 | E / Enter | Use: doors, stairs, shops, sled, talk, pick up |
 | C | Switch camera: street, first-person or high |
 | M | Big map |
 | Esc / P | Pause |
 
-On a phone or tablet, drag on the left side of the screen to move and on the right side to look around. Game controllers work too: plug one in or pair it, then press any button.
+On a phone or tablet, use the arrow buttons to move, drag anywhere else to look around, and use the two turn buttons to spin the camera. Prefer a thumb stick? Switch with **Controls** in the pause menu.
+
+### Game controllers
+
+Plug a controller in or pair it, then press any button. If the buttons don't match, choose **Controller** in the pause menu to set each one.
+
+To use an 8BitDo controller with an iPad you need iPadOS 16.3 or later and up-to-date controller firmware (8BitDo's updater runs on a Mac or Windows PC). On a Pro 2, slide the mode switch to **D**, press Start, hold the pair button for three seconds, then choose the controller in the iPad's Bluetooth settings. Play in Safari from the live address above.
 
 ## Saving
 
@@ -65,6 +78,15 @@ Skating and sledding award gold, silver or bronze medals for your time, and the 
 ## Day and night
 
 The clock in the top bar runs from morning to night and counts down the days to Christmas. Days pass as the story moves on and as nights go by. The sky turns orange at dusk, the street lights come on, and the shops close from 9 PM to 7 AM. In Snowbury, sleep in your bed to skip to morning. After dark, a group of carolers walks the sidewalks near home and sings when you come close.
+
+## Inside the houses
+
+Every house has a basement with the furnace and laundry, and something to play with. If your Naughty or Nice meter is above 50%, you can use it:
+
+- **Piano and drums**: pick one of nine carols and play it yourself, one tap per note, or let your hero play it.
+- **Computer**: play *Trim-A-Tree*. Remember how each customer wants their tree, then decorate it from top to bottom before time runs out, or decorate freely.
+
+Naughty kids are politely told no. In Stage 1, the piano is part of the story: *Party at the Pines'* starts with recording a carol for the pretend party.
 
 ## Wardrobe
 
