@@ -44,6 +44,10 @@ The game saves by itself as you play. For extra saves, open the pause menu and c
 
 Saves stay in the browser you play in. To move to another device, choose **Copy save code** and paste the code there under **Use a save code**. If you save during a mission, that mission starts again from its star.
 
+## Percent complete
+
+The pause menu shows how much of the current stage you have finished, and of the whole game. In each stage the story counts for 60%, good deeds 15%, golden ornaments 15%, and winning or earning a time in the three fun & games activities 10%.
+
 ## Checkpoints
 
 Longer missions save checkpoints as you go: after buying the toothbrush, after each party guest is set up, at each corner while tailing the van, when Christmas Eve begins and when the police are called, partway through the hotel escape and Mom's long drive, and after each drift in *Snowed In*. If a mission fails, choose **Retry from checkpoint** to pick up from the last one, or **Restart mission** to start over.
