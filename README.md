@@ -121,11 +121,12 @@ Say hello to someone, then press Use again to sit down for a proper chat. Every 
 
 Choose **Graphics** in the pause menu:
 
-- **Pretty** (the starting choice on computers): realistic materials and textures, glowing lights, soft corner shading and the sharpest picture.
+- **Ultra** (the starting choice on computers): everything in Pretty plus far more real detail: needles on every tree, leafy bushes and garlands, lumpy snowbanks, and grass, ice and grit on the ground. It needs a good graphics card.
+- **Pretty**: realistic materials and textures, glowing lights, soft corner shading and a sharp picture.
 - **Balanced** (the starting choice on iPads): the same materials with less shading work.
 - **Fast** (the starting choice on phones): simpler materials for the smoothest play.
 
-If the game runs slowly it lowers the picture sharpness by itself, then the extra shading, then the shadows.
+If Ultra is too much for the machine, the game clears the ground detail and starts on Pretty next time, unless you picked a setting yourself. If the game still runs slowly it lowers the picture sharpness by itself, then the extra shading, then the shadows.
 
 ## Christmas carols
 
