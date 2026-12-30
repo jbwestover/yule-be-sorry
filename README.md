@@ -81,7 +81,7 @@ The clock in the top bar runs from morning to night and counts down the days to 
 
 ## Inside the houses
 
-Every house has a basement with the furnace and laundry, and something to play with. If your Naughty or Nice meter is above 50%, you can use it:
+Every house has a basement with the furnace and laundry (look for the green **BASEMENT** sign over the stairs; at the hero's house it is in the corner of the kitchen), and something to play with. If your Naughty or Nice meter is above 50%, you can use it:
 
 - **Piano and drums**: pick one of nine carols and play it yourself, one tap per note, or let your hero play it.
 - **Computer**: play *Trim-A-Tree*. Remember how each customer wants their tree, then decorate it from top to bottom before time runs out, or decorate freely.
