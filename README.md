@@ -94,7 +94,7 @@ Golden ornaments unlock new beanies, coats, scarves and sled colors. Choose **Wa
 
 ## Good deeds
 
-Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will. Do four in a stage and your hero earns a fourth heart for the rest of that stage:
+Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will. Every four good deeds, added up over all three stages, earn your hero one more heart, up to nine. Extra hearts carry over from stage to stage:
 
 - **Lost Pup**: find Mrs. Albright's runaway puppy, Biscuit, and lead him home.
 - **Return to Sender**: track down three packages the Porch Pirates dumped and return them to the right porches.
