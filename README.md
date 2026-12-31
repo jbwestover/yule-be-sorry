@@ -94,7 +94,7 @@ Golden ornaments unlock new beanies, coats, scarves and sled colors. Choose **Wa
 
 ## Good deeds
 
-Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will:
+Once the story starts, mint-green stars mark eight good-deed side missions around town. Each pays $15 to $20, far more than a snowball fight ever will. Do four in a stage and your hero earns a fourth heart for the rest of that stage:
 
 - **Lost Pup**: find Mrs. Albright's runaway puppy, Biscuit, and lead him home.
 - **Return to Sender**: track down three packages the Porch Pirates dumped and return them to the right porches.
@@ -134,7 +134,7 @@ Shops and public buildings are decorated for the holidays, and each plays carols
 
 ## Voices
 
-Everyone speaks out loud using your device's built-in voices: kids sound younger, the Porch Pirates sound gruff, and angry neighbors talk fast. Conversations are voiced from start to finish: your hero says the line you picked, then the other person answers in their own voice. In the pause menu, **Voices** switches between Spoken, Babble (cartoon chatter) and Off.
+Everyone speaks out loud using your device's built-in voices: kids sound younger, the Porch Pirates sound gruff, and angry neighbors talk fast. Conversations are voiced from start to finish: your hero says the line you picked, then the other person answers in their own voice. A storyteller reads the cards at the start and end of every mission, and stops as soon as you close the card. In the pause menu, **Voices** switches between Spoken, Babble (cartoon chatter) and Off.
 
 ## About
 
