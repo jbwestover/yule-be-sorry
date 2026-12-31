@@ -121,7 +121,7 @@ Say hello to someone, then press Use again to sit down for a proper chat. Every 
 
 Choose **Graphics** in the pause menu:
 
-- **Ultra** (the starting choice on computers): everything in Pretty plus far more real detail: needles on every tree, leafy bushes and garlands, lumpy snowbanks, and grass, ice and grit on the ground. Wet roads, ice and polished floors mirror what is around them, light bounces between surfaces and hangs in the air round street lamps, shadows soften with distance, windows show rooms with real depth, shop fronts have displays, and frames are blended so edges stay smooth. It needs a good graphics card.
+- **Ultra** (the starting choice on computers): everything in Pretty plus far more real detail: needles on every tree, leafy bushes and garlands, lumpy snowbanks, and grass, ice and grit on the ground. Wet roads, ice and polished floors mirror what is around them, light bounces between surfaces and hangs in the air round street lamps, shadows soften with distance, windows show rooms with real depth, shop fronts have displays, and frames are blended so edges stay smooth. People have shaped faces, eyes with real irises, hair, brows and beards made of separate strands, jointed fingers in gloves, and wool coats, quilted jackets or parkas with proper seams, buttons, zips and pockets. It needs a good graphics card.
 - **Pretty**: realistic materials and textures, glowing lights, soft corner shading and a sharp picture.
 - **Balanced** (the starting choice on iPads): the same materials with less shading work.
 - **Fast** (the starting choice on phones): simpler materials for the smoothest play.
