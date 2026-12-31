@@ -134,7 +134,7 @@ Shops and public buildings are decorated for the holidays, and each plays carols
 
 ## Voices
 
-People speak their lines out loud using your device's built-in voices: kids sound younger, the Porch Pirates sound gruff, and angry neighbors talk fast. In the pause menu, **Voices** switches between Spoken, Babble (cartoon chatter) and Off.
+Everyone speaks out loud using your device's built-in voices: kids sound younger, the Porch Pirates sound gruff, and angry neighbors talk fast. Conversations are voiced from start to finish: your hero says the line you picked, then the other person answers in their own voice. In the pause menu, **Voices** switches between Spoken, Babble (cartoon chatter) and Off.
 
 ## About
 
